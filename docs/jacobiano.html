@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Método do Jacobiano – Inferência baseada em amostras co-suficientes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d9ea66fcd6c317012447f26e9c021348.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./jacobiano.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Método do Jacobiano</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Inferência baseada em amostras co-suficientes</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./jacobiano.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Método do Jacobiano</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#transformação-de-uma-única-variável" id="toc-transformação-de-uma-única-variável" class="nav-link active" data-scroll-target="#transformação-de-uma-única-variável"><span class="header-section-number">1.1</span> Transformação de uma única variável</a></li>
+  <li><a href="#transformação-para-várias-variáveis" id="toc-transformação-para-várias-variáveis" class="nav-link" data-scroll-target="#transformação-para-várias-variáveis"><span class="header-section-number">1.2</span> Transformação para várias variáveis</a>
+  <ul class="collapse">
+  <li><a href="#caso-vetorial-com-g-invertível" id="toc-caso-vetorial-com-g-invertível" class="nav-link" data-scroll-target="#caso-vetorial-com-g-invertível"><span class="header-section-number">1.2.1</span> Caso vetorial com <span class="math inline">\(g\)</span> invertível</a></li>
+  <li><a href="#caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" id="toc-caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" class="nav-link" data-scroll-target="#caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm"><span class="header-section-number">1.2.2</span> Caso vetorial com <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^n\)</span>, com <span class="math inline">\(n&gt;m\)</span></a></li>
+  <li><a href="#casos-especiais" id="toc-casos-especiais" class="nav-link" data-scroll-target="#casos-especiais"><span class="header-section-number">1.2.3</span> Casos especiais</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Método do Jacobiano</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis aleatórias cuja função densidade conjunta é conhecida. Seja <span class="math inline">\(T(\textbf{X})\in\mathbb{R}^m\)</span>, com <span class="math inline">\(m\leq n\)</span>, uma estatística. O método do jacobiano permite encontrar a função densidade de <span class="math inline">\(X_1,\ldots,X_{n-m},T\)</span>.</p>
+<p>Neste capítulo vamos apresentar o método do jacobiano.</p>
+<section id="transformação-de-uma-única-variável" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="transformação-de-uma-única-variável"><span class="header-section-number">1.1</span> Transformação de uma única variável</h2>
+<p>Suponha que <span class="math inline">\(X\)</span> é uma variável aleatória contínua e <span class="math inline">\(g(.)\)</span> uma função estritamente monótona e diferenciável em todos os pontos do suporte de <span class="math inline">\(X\)</span>. Considerando a variável aleatória <span class="math inline">\(T=g(X)\)</span>, teremos que</p>
+<p><span class="math display">\[\begin{align}F_T(t)&amp;=P(T\leq t)=P(g(X)\leq t)\\&amp;=\begin{cases}F_X(g^{-1}(t)),&amp; \hbox{ se g é monótona crescente} \\ 1-F_X(g^{-1}(t)),&amp;\hbox{ se $g$ é monótona decrescente}\end{cases}\end{align}\]</span></p>
+<p>Deste modo, a função densidade de <span class="math inline">\(T\)</span> é dada por</p>
+<p><span class="math display">\[\begin{align}f_T(t)&amp;=\begin{cases}f_X(g^{-1}(t))\frac{d}{dt}g^{-1}(t),&amp; \hbox{ se g é monótona crescente} \\ -f_X(g^{-1}(t))\frac{d}{dt}g^{-1}(t),&amp;\hbox{ se $g$ é monótona decrescente}\end{cases}\end{align}\]</span> ou ainda <span class="math display">\[f_T(t)=f_X(g^{−1}(t))\left|\frac{d}{dt}g^{−1}(t)\right|,\]</span> onde a densidade é positiva para todo <span class="math inline">\(t\)</span> no conjunto imagem de <span class="math inline">\(g\)</span>, e <span class="math inline">\(f_T(t) = 0\)</span> caso contrário. O termo dentro do módulo é denominado <strong>Jacobiano da transformação</strong> e a obtenção da densidade por esse método é denominada <strong>método do Jacobiano</strong>.</p>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.1</strong></span> Suponha que <span class="math inline">\(X\sim\hbox{Normal}(0,1)\)</span>. Considere a transformação <span class="math inline">\(T=e^{X}\)</span>. Como <span class="math inline">\(g^{-1}(t)=\log(t)\)</span>, teremos que</p>
+<p><span class="math display">\[f_T(t)=f_X(\log t )\left|\frac{d}{dt}\log t\right|=\frac{1}{t\sqrt{2\pi}}e^{-\frac{1}{2}(\log t)^2},t&gt;0.\]</span> Essa distribuição é denominada Lognormal(0,1).</p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.1</strong></span> Seja <span class="math inline">\(X\)</span> uma variável aleatória com distribuição Uniforme no intervalo <span class="math inline">\((0, 1)\)</span>, ou seja, sua função de densidade de probabilidade é: <span class="math display">\[f_X(x) = I_{(0,1)}(x).\]</span> Encontre a função densidade de <span class="math inline">\(Y = -\ln(X)\)</span>.</p>
+</div>
+<p>Vamos apresentar o caso no qual a função <span class="math inline">\(g(x)\)</span> ainda contínua, mas não necessariamente monótona em todo o suporte. Contudo, devemos apresentar a noção de truncamento.</p>
+<p>Seja <span class="math inline">\(X\)</span> uma variável aleatória. Ao condicionar <span class="math inline">\(X\)</span> ao intervalo <span class="math inline">\(U=(a,b)\)</span>, estamos fazendo um truncamento. A distribuição da variável truncada é</p>
+<p><span class="math display">\[\begin{align}P(X\leq x|X\in U)&amp;=\frac{P(X\leq x,X\in U)}{P(X\in U)}\\&amp;=\frac{P(a&lt;X&lt;\min\{x,b\})}{P(X\in U)}=\frac{F_X(\min\{x,b\})-F_X(a)}{F_X(b)-F_X(a)}\end{align}\]</span> logo, a função densidade da variável truncada é <span class="math display">\[f_{X|X\in U}(x)=\frac{f_X(x)}{F_X(b)-F_X(a)},\]</span> onde <span class="math inline">\(x\in(a,b)\)</span>.</p>
+<p>Agora, suponha que <span class="math inline">\(X\)</span> é uma variável aleatória contínua e que <span class="math inline">\(g(.)\)</span> é descrita por <span class="math display">\[g(x)=\sum_{i=1}^n g_i(x)I_{A_i}(x)\]</span> onde <span class="math inline">\(A_1,\ldots,A_n\)</span> é um partição do suporte de <span class="math inline">\(X\)</span> e <span class="math inline">\(g_i(.)\)</span> é função estritamente monótona e diferenciável em todos os pontos do suporte em <span class="math inline">\(A_i\)</span>. Considerando a variável aleatória <span class="math inline">\(T=g(X)\)</span>, teremos que</p>
+<p><span class="math display">\[F_T(t)=P(g(X)\leq t)=\sum_{i=1}^pP(g_i(X)\leq t|X\in A_i)P(X\in A_i).\]</span> Como <span class="math inline">\(g_i(X)|X\in A_i\)</span> é uma distribuição truncada e a função <span class="math inline">\(g_i(.)\)</span> possui inversa em <span class="math inline">\(A_i\)</span>, podemos obter a função densidade de <span class="math inline">\(T\)</span>. Fazendo <span class="math inline">\(B_i=\{t: g_i^{-1}(t)\in A_i\}\)</span>, teremos que <span class="math display">\[\begin{align}f_T(t)&amp;=\sum_{i=1}^p\frac{d}{dt}\left[P(g_i(X)\leq t|X\in A_i)\right]P(X\in A_i)\\ &amp;=\sum_{i=1}^p\left[\frac{f_X(g_i^{-1}(t))}{P(X\in A_i)}\left|\frac{d}{dt}g_i^{-1}(t)\right|I_{B_i}(t)\right]P(X\in A_i)\\&amp;=\sum_{i=1}^p f_X(g_i^{-1}(t))\left|\frac{d}{dt}g_i^{-1}(t)\right|I_{B_i}(t)\end{align}\]</span></p>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.2</strong></span> Seja <span class="math inline">\(X \sim \text{Normal}(0, 1)\)</span>, onde</p>
+<p><span class="math display">\[f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}\]</span> para <span class="math inline">\(x \in \mathbb{R}\)</span>.</p>
+<p>A função <span class="math inline">\(T= x^2\)</span> não é monótona em todo o suporte <span class="math inline">\((-\infty, \infty)\)</span>. Vamos então definir a partição <span class="math inline">\(A_1 = (-\infty, 0)\)</span> e <span class="math inline">\(A_2 = (0, \infty)\)</span>. Observe que a função <span class="math inline">\(g(x)\)</span> é monótona decrescente em <span class="math inline">\(A_1\)</span> e monótona crescente em <span class="math inline">\(A_2\)</span>. Teremos que <span class="math display">\[g^{-1}_1(t)=-\sqrt{t},\;\;g^{-1}_2(t)=\sqrt{t}.\]</span> Observe ainda que <span class="math inline">\(B_1=\{t: g_1^{-1}(t)\in A_1\}=\{t:-\sqrt{t}\in(-\infty,0)\}=\{t:t&gt;0\}\)</span> e <span class="math inline">\(B_2=\{t: g_2^{-1}(t)\in A_2\}=\{t:\sqrt{t}\in(0,\infty)\}=\{t:t&gt;0\}\)</span>, ou seja, <span class="math inline">\(B_1=B_2\)</span>. Então <span class="math display">\[\begin{align}f_T(t)&amp;=f_X(g_1^{-1}(t))\left|\frac{d}{dt}g^{-1}_1(t)\right|I_{B_1}(t)+f_X(g_2^{-1}(t))\left|\frac{d}{dt}g^{-1}_2(t)\right|I_{B_2}(t)\\&amp;=f_X(-\sqrt{t})\frac{1}{2\sqrt{t}}I_{B_1}(t)+f_X(\sqrt{t})\frac{1}{2\sqrt{t}}I_{B_2}(t)\\&amp;=\left[\frac{e^{-\frac{1}{2}t}}{\sqrt{2\pi}}+\frac{e^{-\frac{1}{2}t}}{\sqrt{2\pi}}\right]\frac{1}{2\sqrt{t}}I_{(0,\infty)}(t)=\frac{(1/2)^{1/2}}{\sqrt{\pi}}t^{-1/2}e^{-t/2}\end{align}\]</span> logo <span class="math inline">\(T\sim\hbox{Gama}(1/2,1/2)\)</span>, ou ainda <span class="math inline">\(T\sim\chi^2_1\)</span>.</p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.2</strong></span> Seja <span class="math inline">\(X \sim \text{Normal}(0, 1)\)</span>, onde</p>
+<p><span class="math display">\[f_X(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}\]</span> para <span class="math inline">\(x \in \mathbb{R}\)</span>.</p>
+<p>Encontre a função densidade de <span class="math inline">\(T=|X|\)</span>.</p>
+</div>
+</section>
+<section id="transformação-para-várias-variáveis" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="transformação-para-várias-variáveis"><span class="header-section-number">1.2</span> Transformação para várias variáveis</h2>
+<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis com função densidade conjunta conhecida. Considere uma transformação <span class="math inline">\(\mathbf{T} = g(\mathbf{X})\)</span>, onde <span class="math inline">\(g: \mathbb{R}^n \to \mathbb{R}^n\)</span> é um difeomorfismo (ou seja, <span class="math inline">\(g\)</span> é biunívoca, diferenciável e sua inversa <span class="math inline">\(g^{-1}\)</span> também é diferenciável).Então, o resultado da seção anterior pode ser generalizado para</p>
+<p><span class="math display">\[f_\mathbf{T}(\textbf{t})=\frac{\partial}{\partial \textbf{t}}P(g(\textbf{X})\leq \textbf{t})=f_{\textbf{X}}(g^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}}(\textbf{t})\right|\]</span> onde <span class="math inline">\(\mathcal{J}g^{-1}(\textbf{t})\)</span> é denominada <strong>matriz Jacobiana</strong>, cujo o elemento <span class="math inline">\((i,j)\)</span> é dado por <span class="math inline">\(\frac{\partial x_i}{\partial t_j}.\)</span></p>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.3</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Normal(0,1). Vamos encontrar a função densidade conjunta de <span class="math inline">\(\textbf{T}=(X_1+X_2,X_1−X_2)\)</span>.</p>
+<p>Primeiro, temos que encontrar a função inversa:</p>
+<p><span class="math display">\[\begin{array}{c}
+T_1=X_1+X_2\\
+T_2=X_1-X_2\\
+\end{array} \Leftrightarrow \begin{array}{c}X_1=0,5(T_1+T_2)\\ X_2=0,5(T_1-T_2)\end{array}\]</span></p>
+<p>e o Jacobiano da transformação é dado por</p>
+<p><span class="math display">\[\mathcal{J}_{g^{-1}}(\textbf{t})=\left[\begin{array}{cc} 0,5 &amp; 0,5 \\ 0,5 &amp; - 0,5 \end{array}\right],\]</span></p>
+<p>cujo determinante é igual a -1/2. Logo,</p>
+<p><span class="math display">\[\begin{align}f_\textbf{T}(\textbf{t})&amp;=f_{X_1}(0,5(y_1+y_2)f_{X_2}(0,5(y_1−y_2)\frac{1}{2}\\&amp;=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1+y_2)]^2}I_{\mathbb{R}}(0,5(y_1+y_2))\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1-y_2)]^2}I_{\mathbb{R}}(0,5(y_1-y_2))\frac{1}{2}\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{8}[(y_1-y_2)^2+(y_1+y_2)^2]}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2)\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{4}(y_1^2+y_2^2)}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2).\end{align}\]</span> Podemos notar que a densidade conjunta fatora em duas normais, ou seja <span class="math inline">\(Y_1\)</span> e <span class="math inline">\(Y_2\)</span> são independentes com marginais Normal(0,2).</p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.3</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Normal(0,1).</p>
+<ol type="a">
+<li><p>Encontre a função densidade conjunta de <span class="math inline">\(Y_1=aX_1+X_2\)</span> e <span class="math inline">\(Y_2=X_1−X_2\)</span>, onde <span class="math inline">\(a\)</span> é uma constante.</p></li>
+<li><p>Quais são os valores de <span class="math inline">\(a\)</span> tais que <span class="math inline">\(Y_1\)</span> é independente de <span class="math inline">\(Y_2\)</span>?</p></li>
+</ol>
+</div>
+<p>De modo análogo, para uma função <span class="math inline">\(g(.)\)</span> contínua definida por <span class="math display">\[g(\textbf{x})=\sum_{i=1}^p g_i(\textbf{x})I_{A_i}(\textbf{x})\]</span> onde <span class="math inline">\(A_1,\ldots,A_p\)</span> é uma partição do suporte de <span class="math inline">\(\textbf{X}\)</span> e <span class="math inline">\(g_i(\textbf{x})\)</span> admite inversa se <span class="math inline">\(\textbf{x}\in A_i\)</span>, então</p>
+<p><span class="math display">\[f_T(\textbf{t})=\sum_{i=1}^p f_\textbf{X}(g_i^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}_i}(\textbf{t})\right|I_{B_i}(\textbf{t}),\]</span> onde <span class="math inline">\(B_i=\{\textbf{t}:g^{-1}_i(\textbf{t})\in A_i\}\)</span>.</p>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.4</strong></span> &nbsp;</p>
+</div>
+<section id="caso-vetorial-com-g-invertível" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="caso-vetorial-com-g-invertível"><span class="header-section-number">1.2.1</span> Caso vetorial com <span class="math inline">\(g\)</span> invertível</h3>
+<p>Assim como no caso discreto, a extensão para vetores também é natural. Seja <span class="math inline">\(\textbf{X}\)</span> um vetor aleatório de comprimento <span class="math inline">\(n\)</span> e considere a nova variável <span class="math inline">\(\textbf{Y}=g(X)\)</span>, onde <span class="math inline">\(g:\mathbb{R}^n\rightarrow \mathbb{R}^m\)</span> é uma função real. Então</p>
+<p><span class="math display">\[P(\textbf{Y}\in A)=P(g(\textbf{X})\in A)=\int_{\{\textbf{x}:g(\textbf{x})\in A\}}f_\textbf{X}(\textbf{x})d\textbf{x}.\]</span></p>
+<p>Agora, suponha que <span class="math inline">\(g(.)\)</span> possui inversa (o que implica que <span class="math inline">\(g:\mathbb{R}^n\rightarrow \mathbb{R}^n\)</span>). Então, pelo método da integral por substituição, teremos que <span class="math inline">\(\textbf{u}=g^{-1}(\textbf{y})\)</span>, <span class="math inline">\(d\textbf{x}=|\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}\)</span> e <span class="math inline">\(\{\textbf{x}:g(\textbf{x})\in A\}=\{\textbf{u}\in A\}\)</span>, o que implica em</p>
+<p><span class="math display">\[P(\textbf{Y}\in A)=\int_{A}f_\textbf{X}(g^{-1}(\textbf{u})|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.\]</span></p>
+<p>onde <span class="math inline">\(\mathcal{J}g^{-1}(\textbf{u})\)</span> é denominada <strong>matriz Jacobiana</strong>, cujo o elemento <span class="math inline">\((i,j)\)</span> é dado por <span class="math display">\[\mathcal{J}_{i,j}=\frac{\partial x_i}{\partial u_j}.\]</span></p>
+<p>Em particular, teremos que</p>
+<p><span class="math display">\[F_{\textbf{Y}}(\textbf{y})=\int_{-\infty}^{y_1}\cdots \int_{-\infty}^{y_n}f_\textbf{X}(g^{-1}(\textbf{u}))|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.\]</span></p>
+<p>Portanto, concluímos que <span class="math display">\[f_\textbf{Y}(\textbf{y})=f_\textbf{X}(g^{−1}(\textbf{y}))|\det\mathcal{J}g^{-1}(\textbf{y})|.\]</span></p>
+<div id="exm-" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.5</strong></span> Sejam <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> variáveis aleatórias independentes com distribuição Exponencial(1). Vamos determinar a distribuição conjunta de <span class="math inline">\(U=X+Y\)</span> e <span class="math inline">\(V=Y/X\)</span>.</p>
+<p>Como <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> são independentes, sua densidade conjunta é <span class="math display">\[f(x,y)=f_X(x)f_Y(y)=e^{-x}e^{-y}I_{(0,\infty)}(x)I_{(0,\infty)}(y).\]</span></p>
+<p>Vamos escrever <span class="math inline">\((x,y)\)</span> como função de <span class="math inline">\((u,v)\)</span>. Primeiro, <span class="math display">\[u=x+y\Rightarrow x=u-y.\]</span> Substituindo <span class="math inline">\(x=u-y\)</span> em <span class="math inline">\(v=y/x\)</span>, teremos que</p>
+<p><span class="math display">\[y=vx=v(u-y)\Rightarrow y(1+v)=vu\Rightarrow y=\frac{uv}{1+v}\]</span> logo <span class="math display">\[\begin{cases}
+x=\frac{u}{1+v}\\
+y=\frac{uv}{1+v}
+\end{cases}\]</span> o que implica na matriz jacobiana</p>
+<p><span class="math display">\[\mathcal{J}=\left|\begin{array}{cc}\frac{\partial x}{\partial u} &amp; \frac{\partial x}{\partial v}\\ \frac{\partial y}{\partial u} &amp; \frac{\partial y}{\partial v} \end{array}\right|=\left|\begin{array}{cc}\frac{1}{1+v}&amp;-\frac{u}{(1+v)^2 } \\ \frac{v}{1+v} &amp; \frac{u}{(1+v)^2}\end{array}\right|\]</span></p>
+<p>cujo módulo do determinante é <span class="math display">\[|\det\mathcal{J}| = \left| \frac{u}{(1+v)^3} - \left( -\frac{uv}{(1+v)^3} \right) \right| = \left| \frac{u(1+v)}{(1+v)^3} \right| = \frac{u}{(1+v)^2}\]</span> Então,</p>
+<p><span class="math display">\[\begin{align}f_{U,V}(u,v)&amp;=f_X\left(\frac{u}{1+v}\right)f_Y\left(\frac{uv}{1+v}\right)|\det\mathcal{J}|\\&amp;=e^{-\left(\frac{u}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)e^{-\left(\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&amp;=e^{-\left(\frac{u}{1+v}+\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&amp;=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\end{align}\]</span> e, notando que as indicadoras são iguais a um quando <span class="math inline">\(u,v&gt;0\)</span>, teremos</p>
+<p><span class="math display">\[\begin{align}f_{U,V}(u,v)=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(u\right)I_{(0,\infty)}\left(v\right)\end{align}\]</span></p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.4</strong></span> Sejam <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> variáveis aleatórias independentes, ambas com distribuição Gama de parâmetros <span class="math inline">\(\a\)</span> e <span class="math inline">\(b\)</span>, especificamente <span class="math inline">\(X \sim \text{Gama}(a, 1)\)</span> e <span class="math inline">\(Y \sim \text{Gama}(b, 1)\)</span>. Considere as seguintes transformações:<span class="math display">\[U = X + Y \quad \text{e} \quad V = \frac{X}{X+Y}\]</span>Determine a densidade conjunta <span class="math inline">\(f_{U,V}(u, v)\)</span>.Verifique se <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span> são independentes.Identifique as distribuições marginais de <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span></p>
+<p><strong>Nota</strong> A função densidade da distribuição Gamma(<span class="math inline">\(a,b\)</span>) é <span class="math display">\[f(x)=\frac{b^a}{\Gamma(a)}x^{a-1}e^{-bx}I_{(0,\infty)}(x),\]</span> com <span class="math inline">\(a,b&gt;0\)</span>.</p>
+</div>
+</section>
+<section id="caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm"><span class="header-section-number">1.2.2</span> Caso vetorial com <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^n\)</span>, com <span class="math inline">\(n&gt;m\)</span></h3>
+<p>Considere o agora que <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^m\)</span>, onde <span class="math inline">\(n&gt;m\)</span>. Nesse caso, <span class="math inline">\(\textbf{Y}=g(\textbf{X})\)</span> ainda é um vetor aleatório, mas não podemos aplicar a integral por substitição <span class="math inline">\(g(.)\)</span> não tem inversa. Neste caso, adicionamos um vetor <span class="math inline">\(\textbf{W}=h(X)\)</span> de dimensão <span class="math inline">\(n−m\)</span> tal que a função <span class="math display">\[g_*(\textbf{X})=(g(\textbf{X}),h(\textbf{X}))=(\textbf{y},\textbf{w})\]</span> tenha inversa. Então, obtemos a densidade conjunta de <span class="math inline">\((\textbf{Y},\textbf{W})\)</span> através do método discutido anteriormente, ou seja</p>
+<p><span class="math display">\[f_{\textbf{Y},\textbf{W}}(\textbf{y},\textbf{w})=f_X(g_ *^{−1}(\textbf{y},\textbf{w}))|\det \mathcal{J}g_ *^{−1}|.\]</span> Em seguida, podemos encontrar a densidade marginal de <span class="math inline">\(\textbf{Y}\)</span> integrando a conjunta acima em <span class="math inline">\(\textbf{W}\)</span>:</p>
+<p><span class="math display">\[f_\textbf{Y}(\textbf{y})=\int f_\textbf{X}(g_*^{−1}(\textbf{y},\textbf{w}))|\det\mathcal{J}g_*^{-1}(\textbf{y},\textbf{w})|d\textbf{w}.\]</span> ::: {#exm-} <strong>Soma de duas variáveis aletórias contínuas independentes.</strong> Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes e considere o problema de encontrar a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
+<p>Como <span class="math inline">\(y=g(x_1,x_2)=x_1+x_2\)</span> não tem inversa, vamos utilizar a função <span class="math inline">\(g_*(x_1,x_2)=(x_1+x_2,x_2)=(y,w)\)</span> ( como a escolha de <span class="math inline">\(w=x_2\)</span> é arbitrária, aqui o fizemos de modo conveniente). Teremos que</p>
+<p><span class="math display">\[\begin{cases}
+y&amp;= x_1+x_2\\ w &amp;= x_1 \end{cases}\Rightarrow\begin{cases}x_1&amp;=y-w\\ x_2&amp;=w\end{cases}\]</span></p>
+<p>O determinante da matriz Jacobiana é</p>
+<p><span class="math display">\[\det\mathcal{J}g_*^{-1}=\left|\begin{array}{cc}\frac{\partial{x_1}}{\partial{y}} &amp; \frac{\partial{x_1}}{\partial{w}} \\ \frac{\partial{x_2}}{\partial{y}} &amp; \frac{\partial{x_2}}{\partial{w}} \end{array}\right|=\det\left|\begin{array}{cc}1 &amp; -1 \\ 0 &amp; 1\end{array}\right|=1\]</span></p>
+<p>(aqui, fica claro que <span class="math inline">\(w=x_2\)</span> foi escolhido de modo a simplificar o derteminante), logo</p>
+<p><span class="math display">\[f_{Y,W}(y,w)=f_{X_1}(y-w)f_{X_2}(w)\]</span> e a função densidade desejada é</p>
+<p><span class="math display">\[f_{Y}(y)=\int_{\mathbb{R}}f_{X_1}(y-w)f_{X_2}(w)dw.\]</span></p>
+<p>:::</p>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.5</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Exponencial(1), cuja função densidade é <span class="math display">\[f(x)=e^{-x}I_{(0,\infty)}(x).\]</span></p>
+<p>Encontre a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.6</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Uniforme(0,1), cuja função densidade é</p>
+<p><span class="math display">\[f(x)=I_{(0,1)}(x)\]</span> Encontre a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
+</div>
+</section>
+<section id="casos-especiais" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="casos-especiais"><span class="header-section-number">1.2.3</span> Casos especiais</h3>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.7</strong></span> <strong>Soma de normais independentes.</strong></p>
+<ol type="a">
+<li><p>Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)\)</span>. Mostre que <span class="math inline">\(Y=X_1+X_2\sim\hbox{Normal}(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\)</span>.</p></li>
+<li><p>Sejam <span class="math inline">\(X_1,\ldots,X_n\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)\)</span>. Mostre por indução que <span class="math inline">\(Y=X_1+\cdots+X_n\sim\hbox{Normal}(\sum_{i=1}^n \mu_i,\sum_{i=1}^n \sigma^2_i)\)</span></p></li>
+</ol>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.8</strong></span> <strong>Distribuição Chi Quadrado.</strong> A função densidade da distribuição <span class="math inline">\(\chi^2_\nu\)</span> é</p>
+<p><span class="math display">\[f(x) = \frac{1}{2^{\nu/2} \Gamma(\nu/2)} x^{\nu/2 - 1} e^{-x/2}I_{(0,\infty)}(x),\]</span> onde <span class="math inline">\(\nu&gt;0\)</span>.</p>
+<ol type="a">
+<li><p>Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\chi^2_{\nu_i}\)</span>. Mostre que <span class="math inline">\(Y=X_1+X_2\sim\chi^2_{\nu_1+\nu_2}\)</span>.</p></li>
+<li><p>Sejam <span class="math inline">\(X_1,\ldots,X_n\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\chi^2_{\nu_i}\)</span>. Mostre, por indução, que <span class="math inline">\(Y=\sum_{i=1}^{n}X_i\sim\chi^2_{\sum_{i=1}^n \nu_i}\)</span>.</p></li>
+<li><p>Sejam <span class="math inline">\(Z_i\sim\hbox{Normal}(0,1)\)</span> variáveis independentes. Sabendo que <span class="math inline">\(Z_i^2\sim\chi^2_1\)</span>, qual é a distribuição de <span class="math inline">\(Z_1^2+\cdots+Z_n^2?\)</span></p></li>
+</ol>
+</div>
+<div id="exr-" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.9</strong></span> <strong>Distribuição t-Student.</strong> Sejam <span class="math inline">\(X\sim\hbox{Normal}(0,1)\)</span> e <span class="math inline">\(Y\sim\chi^2_{\nu}\)</span> variáveis independentes. Mostre que a função densidade de</p>
+<p><span class="math display">\[T=\frac{X}{\sqrt{Y/\nu}}\]</span> é</p>
+<p><span class="math display">\[f(t)= \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi} \, \Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\frac{\nu+1}{2}}I_\mathbb{R}(t).\]</span></p>
+<p><strong>Sugestão.</strong> Considere a função <span class="math inline">\(g_*(x,y)=(x/\sqrt{y/\nu}, y)=(t,w)\)</span>.</p>
+</div>
+<div id="exr-f-snedecor" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.10</strong></span> <strong>Distribuição F de Snedecor.</strong> Sejam <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span> variáveis aleatórias independentes tais que <span class="math inline">\(U \sim \chi^2_{\nu_1}\)</span> e <span class="math inline">\(V \sim \chi^2_{\nu_2}\)</span>. A distribuição F de Snedecor com <span class="math inline">\(\nu_1\)</span> e <span class="math inline">\(\nu_2\)</span> graus de liberdade é definida pela transformação:<span class="math display">\[W = \frac{U/\nu_1}{V/\nu_2}\]</span></p>
+<ol type="a">
+<li><p>Para encontrar a densidade de <span class="math inline">\(W\)</span>, defina uma variável auxiliar <span class="math inline">\(Z = V\)</span>. Encontre a densidade conjunta <span class="math inline">\(f_{W,Z}(w, z)\)</span> utilizando o método do Jacobiano.</p></li>
+<li><p>Mostre que a densidade marginal de <span class="math inline">\(W\)</span> é dada por:<span class="math display">\[f_W(w) = \frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)} \left(\frac{\nu_1}{\nu_2}\right)^{\frac{\nu_1}{2}} \frac{w^{\frac{\nu_1}{2}-1}}{\left(1 + \frac{\nu_1}{\nu_2}w\right)^{\frac{\nu_1+\nu_2}{2}}} I_{(0, \infty)}(w)\]</span></p></li>
+<li><p>Como a distribuição <span class="math inline">\(F\)</span> se relaciona com a distribuição <span class="math inline">\(t\)</span> de Student? (Dica: Observe a definição de <span class="math inline">\(T\)</span> no exercício anterior e considere o que ocorre com <span class="math inline">\(T^2\)</span>).:::</p></li>
+</ol>
+
+
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Prefácio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Prefácio</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
