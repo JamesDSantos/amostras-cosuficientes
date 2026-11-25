@@ -9,6 +9,7 @@ book:
   chapters:
     - index.qmd
     - jacobiano.qmd
+    - amostra_co.qmd
     - references.qmd
 
 bibliography: references.bib

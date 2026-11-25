@@ -1,0 +1,78 @@
+# Amostras co-suficientes
+
+## Estatísticas suficientes
+
+Considerando uma abordagem paramétrica, suponha que existe uma estatística $T(\boldsymbol{X})$ que, quando observada, permite que a distribuição de $\boldsymbol{X}$ seja especificada sem o conhecimento de $\boldsymbol{\theta}$. Tal estatística é denominada **suficiente**.
+
+::: {#def-}
+Uma estatística $T(\boldsymbol{X})$ é dita ser suficiente para $\boldsymbol{\theta}$ se a distribuição $\boldsymbol{X}|T(\boldsymbol{X})$ não depende de $\boldsymbol{\theta}$.
+::: 
+
+Avaliar se uma estatística é suficiente através da definição pode ser uma tarefa árdua. O teorema a seguir é uma importante ferramenta para a busca de estatísticas suficientes.
+
+::: {#thm-}
+**Critério da Fatoração de Fisher-Neyman**
+
+Seja $\boldsymbol{X}$ uma amostra aleatória cuja distribuição depende de $\boldsymbol{\theta}$. Então, $T(\boldsymbol{X})$ é um estatística suficiente para $\boldsymbol{\theta}$ se e somente se existem funções $h(\boldsymbol{x})$ e $G(T(\boldsymbol{x}),\boldsymbol{\theta})$ tais que
+
+$$f(\boldsymbol{x}|\boldsymbol{\theta})=h(\boldsymbol{x})G(T(\boldsymbol{x}),\boldsymbol{\theta}).$$
+
+:::
+
+
+## Amostras co-suficientes
+
+De agora em diante, vamos convencionar que $T_n$ é a notação para a estatísitca dada por $T_n(X_1,\ldots,X_n)$. Por exemplo, se $T_n=\sum_{i=1}^n X_i$, então $T_n=T_{n-1}+X_n$.
+
+::: {#def-}
+Seja $T_n$ uma estatística suficiente. A amostra $x_1^*,\ldots,x_n^*$ obtida do modelo $X_1,\ldots,X_n|T_n=t$ e denominada amostra co-suficiente.
+:::
+
+Embora a definição acima considere a distribuição $X_1,\ldots,X_n|T_n=t$, como em geral $T_n$ tem dimensão $m<n$, tal distribuição é equivalente a $X_1,\ldots,X_{n-m}|T_n=t$. Na prática, os valores $x_{n-m+1}^*,\ldots,x_n^*$ são obtidos diretamente do conjunto $(x_1^*,\ldots,x_{n-m}^*,t_n)$. Por exemplo, se $T_n=\sum_{i=1}^n X_i$ é uma estatística suficiente, então $X_1,\ldots,X_n|T_n=t\equiv X_1,\ldots,X_{n-1}|T_n=t$, uma vez que $X_n=t-\sum_{i=1}^{n-1}X_i$.
+
+Seja $T_n=g(\boldsymbol{X})$ e $x_{1:q}=(x_1,\ldots,x_q)$. No capítulo anterior, mostramos que 
+
+
+$$f( x_{1:n-m},\boldsymbol{t}_n)=\sum_{j=1}^p f_{\boldsymbol{X}}(x_{1:n-m},g^{-1}_j(x_{1:n-m},\boldsymbol{t}_n))|\det\mathcal{J}_{g^{-1}_j}(\boldsymbol{t}_n,x_{1:n-m})|I_{B_j}(x_{1:n-m},\boldsymbol{t}_n)$$
+onde $g_j^{-1}(.)$ é o vetor das variáveis $x_{m+1},\ldots,x_n$ escritas como função de $(x_1,\ldots,x_{n-m},\boldsymbol{t}_n)$, isto é
+
+$$x_{m+1:n}=g_j^{-1}(\boldsymbol{t}_n,x_{1:n-m}).$$
+Contudo, como $\boldsymbol{T}_n$ é suficiente, pelo critério da fatoração
+
+$$f_{\boldsymbol{X}}(x_{1:n-m},g^{-1}_i(x_{1:n-m},\boldsymbol{t}_n))=\prod_{i=1}^{n-m}h(x_i)h(g^{-1}_j(\boldsymbol{t}_n,x_{1:n-m}))G(\boldsymbol{t}_n,\theta)$$
+e, portanto
+
+$$\begin{align}f_{T_n}(\boldsymbol{t}_n|\theta)&=G(t_n,\theta)\sum_{j=1}^p\int_{\mathbb{R}^{n-m}}\prod_{i=1}^{n-m}h(x_i)h(g^{-1}_j(t_n,x_{1:n-m}))|\det\mathcal{J}_{g^{-1}_j}(\boldsymbol{t}_n,x_{1:n-m})|I_{B_j}(x_{1:n-m},\boldsymbol{t}_n)\\&=c(\boldsymbol{t}_n)G(\boldsymbol{t}_n,\theta).\end{align}$$
+logo,
+
+$$f_{X_{1:n-m}|T_n=\boldsymbol{t}}(x_{1:n-m})=c(\boldsymbol{t}_n)^{-1}\left[\prod_{i=1}^{n-m}h(x_i)\right]\sum_{j=1}^ph(g^{-1}_j(t_n,x_{1:n-m}))|\det\mathcal{J}_{g^{-1}_j}(\boldsymbol{t}_n,x_{1:n-m})|I_{B_j}(x_{1:n-m},\boldsymbol{t}_n)$$
+
+::: {#exm-}
+Seja $X_1,\ldots,X_n$ vaiid com distribuição Normal$(\mu,\sigma^2)$. 
+$$f(\boldsymbol{x}|\mu,\sigma^2)=\underbrace{1}_{h(\boldsymbol{x})}\cdot \underbrace{e^{-\frac{1}{2\sigma^2}[\sum_{i=1}^n x_i^2 -2\mu\sum_{i=1}^n x_i+n\mu^2]}}_{g(\boldsymbol{t}_n,\boldsymbol{\theta})}$$
+
+onde $\boldsymbol{T}_n=(\sum_{i=1}^nX_i,\sum_{i=1}^n X_i^2)$ é suficiente para $\boldsymbol{\theta}=(\mu,\sigma^2)$.  Note que
+
+$$\begin{align}&\begin{cases}x_n+x_{n-1}=t_{1,n}-t_{1,n-2}\\ x_n^2+x_{n-1}^2=t_{2,n}-t_{2,n-2} \end{cases}\Rightarrow\\&\begin{cases}x_{n}=\frac{t_{1,n}-t_{1,n-2}}{2}\mp\frac{1}{2}\sqrt{D(t_1,t_2)}\\x_{n-1}=\frac{t_{1,n}-t_{1,n-2}}{2}\pm\frac{1}{2}\sqrt{D(t_1,t_2)}\end{cases}\end{align}$$
+onde foi considerada a partição do suporte como segue:
+
+$$A_1=\{(x_n,x_{n-1}): x_n> x_{n-1} \},\;\;A_2=\{(x_n,x_{n-1}): x_n< x_{n-1} \}$$
+com 
+$$D(t_1,t_2)=2(t_{2,n}-t_{2,n-2})-[t_{1,n}-t_{1,n-2}]^2$$
+Como
+$$g_1^{-1}(\boldsymbol{t})=\left(\begin{array}{c}\frac{t_{1,n}-t_{1,n-2}}{2}+\frac{1}{2}\sqrt{D(t_1,t_2)}\\\frac{t_{1,n}-t_{1,n-2}}{2}-\frac{1}{2}\sqrt{D(t_1,t_2)}\end{array}\right),\;\;g_2^{-1}(\boldsymbol{t})=\left(\begin{array}{c}\frac{t_{1,n}-t_{1,n-2}}{2}-\frac{1}{2}\sqrt{D(t_1,t_2)}\\\frac{t_{1,n}-t_{1,n-2}}{2}+\frac{1}{2}\sqrt{D(t_1,t_2)}\end{array}\right)$$
+
+o que implica que $B_1=B_2=\mathbb{R}^2$. Deste modo,
+
+
+$$\mathcal{J}_{g^{-1}_1}(\boldsymbol{t})=\left(\begin{array}{cc}\frac{1}{2} - \frac{(t_{1,n}-t_{1,n-2})}{2\sqrt{D(t_1,t_2)}} & -\frac{1}{2\sqrt{D(t_1,t_2)}}\\ \frac{1}{2} + \frac{(t_{1,n}-t_{1,n-2})}{2\sqrt{D(t_1,t_2)}} & \frac{1}{2\sqrt{D(t_1,t_2)}}\end{array}\right),\;\;\mathcal{J}_{g^{-1}_2}(\boldsymbol{t})=\left(\begin{array}{cc}\frac{1}{2} + \frac{(t_{1,n}-t_{1,n-2})}{2\sqrt{D(t_1,t_2)}} & \frac{1}{2\sqrt{D(t_1,t_2)}}\\ \frac{1}{2} - \frac{(t_{1,n}-t_{1,n-2})}{2\sqrt{D(t_1,t_2)}} & -\frac{1}{2\sqrt{D(t_1,t_2)}}\end{array}\right)$$
+
+Logo, para $i=1,2$,
+
+$$|\det \mathcal{J}_{g_i^{-1}}(\boldsymbol{t})|=\frac{1}{2\sqrt{D(t_1,t_2)}}.$$
+Deste modo, 
+
+$$f_{X_1,\ldots,X_{n-2}|\boldsymbol{T}_n=\boldsymbol{t}_n}(x_1,\ldots,x_{n-2})\varpropto \frac{1}{\sqrt{2(t_{2,n}-t_{2,n-2})-[t_{1,n}-t_{1,n-2}]^2}}$$
+
+
+:::

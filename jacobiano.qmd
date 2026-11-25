@@ -1,6 +1,6 @@
 # Método do Jacobiano
 
-Seja $X_1,\ldots,X_n$ uma amostra de variáveis aleatórias cuja função densidade conjunta é conhecida. Seja $T(\textbf{X})\in\mathbb{R}^m$, com $m\leq n$, uma estatística. O método do jacobiano permite encontrar a função densidade de $X_1,\ldots,X_{n-m},T$.
+Seja $X_1,\ldots,X_n$ uma amostra de variáveis aleatórias cuja função densidade conjunta é conhecida. Seja $T(\boldsymbol{X})\in\mathbb{R}^m$, com $m\leq n$, uma estatística. O método do jacobiano permite encontrar a função densidade de $X_1,\ldots,X_{n-m},T$.
 
 Neste capítulo vamos apresentar o método do jacobiano.
 
@@ -75,16 +75,15 @@ Encontre a função densidade de $T=|X|$.
 
 ## Transformação para várias variáveis
 
+Seja $X_1,\ldots,X_n$ uma amostra de variáveis com função densidade conjunta conhecida. Considere uma transformação $\mathbf{T} = g(\mathbf{X})$, onde $g: \mathbb{R}^n \to \mathbb{R}^n$ é um difeomorfismo (ou seja, $g$ é biunívoca, diferenciável e sua inversa $g^{-1}$ também é diferenciável). Então, o resultado da seção anterior pode ser generalizado para
 
-Seja $X_1,\ldots,X_n$ uma amostra de variáveis com função densidade conjunta conhecida. Considere uma transformação $\mathbf{T} = g(\mathbf{X})$, onde $g: \mathbb{R}^n \to \mathbb{R}^n$ é um difeomorfismo (ou seja, $g$ é biunívoca, diferenciável e sua inversa $g^{-1}$ também é diferenciável).Então, o resultado da seção anterior pode ser generalizado para
-
-$$f_\mathbf{T}(\textbf{t})=\frac{\partial}{\partial \textbf{t}}P(g(\textbf{X})\leq \textbf{t})=f_{\textbf{X}}(g^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}}(\textbf{t})\right|$$
-onde $\mathcal{J}g^{-1}(\textbf{t})$ é denominada **matriz Jacobiana**, cujo o elemento $(i,j)$ é dado por
+$$f_\mathbf{T}(\boldsymbol{t})=\frac{\partial}{\partial \boldsymbol{t}}P(g(\boldsymbol{X})\leq \boldsymbol{t})=f_{\boldsymbol{X}}(g^{-1}(\boldsymbol{t}))\left|\det\mathcal{J}_{g^{-1}}(\boldsymbol{t})\right|$$
+onde $\mathcal{J}g^{-1}(\boldsymbol{t})$ é denominada **matriz Jacobiana**, cujo o elemento $(i,j)$ é dado por
 $\frac{\partial x_i}{\partial t_j}.$
 
 
 ::: {#exm-}
-Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com distribuição Normal(0,1). Vamos encontrar a função densidade conjunta de $\textbf{T}=(X_1+X_2,X_1−X_2)$.
+Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com distribuição Normal(0,1). Vamos encontrar a função densidade conjunta de $\boldsymbol{T}=(X_1+X_2,X_1−X_2)$.
 
 
 Primeiro, temos que encontrar a função inversa:
@@ -96,13 +95,13 @@ T_2=X_1-X_2\\
 
 e o Jacobiano da transformação é dado por
 
-$$\mathcal{J}_{g^{-1}}(\textbf{t})=\left[\begin{array}{cc} 0,5 & 0,5 \\ 0,5 & - 0,5 \end{array}\right],$$
+$$\mathcal{J}_{g^{-1}}(\boldsymbol{t})=\left[\begin{array}{cc} 0,5 & 0,5 \\ 0,5 & - 0,5 \end{array}\right],$$
 
 cujo determinante é igual a -1/2. Logo,
 
-$$\begin{align}f_\textbf{T}(\textbf{t})&=f_{X_1}(0,5(y_1+y_2)f_{X_2}(0,5(y_1−y_2)\frac{1}{2}\\&=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1+y_2)]^2}I_{\mathbb{R}}(0,5(y_1+y_2))\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1-y_2)]^2}I_{\mathbb{R}}(0,5(y_1-y_2))\frac{1}{2}\\&=\frac{1}{4\pi}e^{-\frac{1}{8}[(y_1-y_2)^2+(y_1+y_2)^2]}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2)\\&=\frac{1}{4\pi}e^{-\frac{1}{4}(y_1^2+y_2^2)}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2).\end{align}$$
-Podemos notar que a densidade conjunta fatora em duas normais, ou seja $Y_1$
- e $Y_2$ são independentes com marginais Normal(0,2).
+$$\begin{align}f_\boldsymbol{T}(\boldsymbol{t})&=f_{X_1}(0,5(t_1+t_2))f_{X_2}(0,5(t_1−t_2))\frac{1}{2}\\&=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(t_1+t_2)]^2}I_{\mathbb{R}}(0,5(t_1+t_2))\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(t_1-t_2)]^2}I_{\mathbb{R}}(0,5(t_1-t_2))\frac{1}{2}\\&=\frac{1}{4\pi}e^{-\frac{1}{8}[(t_1-t_2)^2+(t_1+t_2)^2]}I_{\mathbb{R}}(t_1)I_{\mathbb{R}}(t_2)\\&=\frac{1}{4\pi}e^{-\frac{1}{4}(t_1^2+t_2^2)}I_{\mathbb{R}}(t_1)I_{\mathbb{R}}(t_2).\end{align}$$
+Podemos notar que a densidade conjunta fatora em duas normais, ou seja $T_1$
+ e $T_2$ são independentes com marginais Normal(0,2).
 :::
 
 
@@ -121,168 +120,77 @@ b) Quais são os valores de $a$
 
 
 De modo análogo, para uma função $g(.)$ contínua definida por 
-$$g(\textbf{x})=\sum_{i=1}^p g_i(\textbf{x})I_{A_i}(\textbf{x})$$
-onde $A_1,\ldots,A_p$ é uma partição do suporte de $\textbf{X}$ e $g_i(\textbf{x})$ admite inversa se $\textbf{x}\in A_i$, então
+$$g(\boldsymbol{x})=\sum_{i=1}^p g_i(\boldsymbol{x})I_{A_i}(\boldsymbol{x})$$
+onde $A_1,\ldots,A_p$ é uma partição do suporte de $\boldsymbol{X}$ e $g_i(\boldsymbol{x})$ admite inversa se $\boldsymbol{x}\in A_i$, então
 
-$$f_T(\textbf{t})=\sum_{i=1}^p f_\textbf{X}(g_i^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}_i}(\textbf{t})\right|I_{B_i}(\textbf{t}),$$
-onde $B_i=\{\textbf{t}:g^{-1}_i(\textbf{t})\in A_i\}$.
-
-
-::: {#exm-}
-
-:::
-
-
-
-### Caso vetorial com $g$ invertível
-
-Assim como no caso discreto, a extensão para vetores também é natural. Seja $\textbf{X}$
- um vetor aleatório de comprimento $n$
- e considere a nova variável $\textbf{Y}=g(X)$, onde $g:\mathbb{R}^n\rightarrow \mathbb{R}^m$
- é uma função real. Então 
-
-$$P(\textbf{Y}\in A)=P(g(\textbf{X})\in A)=\int_{\{\textbf{x}:g(\textbf{x})\in A\}}f_\textbf{X}(\textbf{x})d\textbf{x}.$$
-
-Agora, suponha que $g(.)$ possui inversa (o que implica que $g:\mathbb{R}^n\rightarrow \mathbb{R}^n$). Então, pelo método da integral por substituição, teremos que $\textbf{u}=g^{-1}(\textbf{y})$, $d\textbf{x}=|\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}$ e $\{\textbf{x}:g(\textbf{x})\in A\}=\{\textbf{u}\in A\}$, o que implica em
-
-$$P(\textbf{Y}\in A)=\int_{A}f_\textbf{X}(g^{-1}(\textbf{u})|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.$$
-
-onde $\mathcal{J}g^{-1}(\textbf{u})$ é denominada **matriz Jacobiana**, cujo o elemento $(i,j)$ é dado por
-$$\mathcal{J}_{i,j}=\frac{\partial x_i}{\partial u_j}.$$
-
-Em particular, teremos que
-
-$$F_{\textbf{Y}}(\textbf{y})=\int_{-\infty}^{y_1}\cdots \int_{-\infty}^{y_n}f_\textbf{X}(g^{-1}(\textbf{u}))|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.$$
-
-Portanto, concluímos que
-$$f_\textbf{Y}(\textbf{y})=f_\textbf{X}(g^{−1}(\textbf{y}))|\det\mathcal{J}g^{-1}(\textbf{y})|.$$
+$$f_T(\boldsymbol{t})=\sum_{i=1}^p f_\boldsymbol{X}(g_i^{-1}(\boldsymbol{t}))\left|\det\mathcal{J}_{g^{-1}_i}(\boldsymbol{t})\right|I_{B_i}(\boldsymbol{t}),$$
+onde $B_i=\{\boldsymbol{t}:g^{-1}_i(\boldsymbol{t})\in A_i\}$.
 
 
 ::: {#exm-}
-Sejam $X$ e $Y$
- variáveis aleatórias independentes com distribuição Exponencial(1). Vamos determinar a distribuição conjunta de $U=X+Y$
- e $V=Y/X$.
+Seja 
+$$f_{\boldsymbol{X}}(x_1,x_2)=\frac{1}{2\pi}e^{-\frac{1}{2}(x_1^2+x_2^2)},$$
+onde $(x_1,x_2)\in\mathbb{R}^2$. Seja $T(x_1,x_2)=(x_1,x_2^2)$. 
 
-Como $X$ e $Y$ são independentes, sua densidade conjunta é 
-$$f(x,y)=f_X(x)f_Y(y)=e^{-x}e^{-y}I_{(0,\infty)}(x)I_{(0,\infty)}(y).$$
+Observe que $t_1=x_1$ possui inversa imediada, enquanto que $t_2=x_2^2$ não é injetoraem $\mathbb{R}$, exigindo assim uma partição do suporte onde a função é monótona. Portanto, definimos a partição $A_1=\{(x_1,x_2):x_1\in\mathbb{R},x_2<0\}$ e $A_2=\{(x_1,x_2):x_1\in\mathbb{R},x_2>0\}$. 
+Teremos que:
 
-Vamos escrever $(x,y)$ como função de $(u,v)$. Primeiro,
-$$u=x+y\Rightarrow x=u-y.$$
-Substituindo $x=u-y$ em  $v=y/x$, teremos que
+* Para $(x_1,x_2)\in A_1$:
 
-$$y=vx=v(u-y)\Rightarrow y(1+v)=vu\Rightarrow y=\frac{uv}{1+v}$$
-logo
-$$\begin{cases}
-x=\frac{u}{1+v}\\
-y=\frac{uv}{1+v}
-\end{cases}$$
-o que implica na matriz jacobiana
+$$(x_1,x_2)=g_1^{-1}(t_1,t_2)=(t_1,-\sqrt{t_2})$$
+com $B_1=\{(t_1,t_2):t_1\in\mathbb{R},t_2>0\}$
 
-$$\mathcal{J}=\left|\begin{array}{cc}\frac{\partial x}{\partial u} & \frac{\partial x}{\partial v}\\ \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{array}\right|=\left|\begin{array}{cc}\frac{1}{1+v}&-\frac{u}{(1+v)^2 } \\ \frac{v}{1+v} & \frac{u}{(1+v)^2}\end{array}\right|$$
+* Para $(x_1,x_2)\in A_2$:
 
-cujo módulo do determinante é
-$$|\det\mathcal{J}| = \left| \frac{u}{(1+v)^3} - \left( -\frac{uv}{(1+v)^3} \right) \right| = \left| \frac{u(1+v)}{(1+v)^3} \right| = \frac{u}{(1+v)^2}$$
-Então,
+$$(x_1,x_2)=g_2^{-1}(t_1,t_2)=(t_1,\sqrt{t_2})$$
+com $B_2=\{(t_1,t_2):t_1\in\mathbb{R},t_2>0\}$.
 
-$$\begin{align}f_{U,V}(u,v)&=f_X\left(\frac{u}{1+v}\right)f_Y\left(\frac{uv}{1+v}\right)|\det\mathcal{J}|\\&=e^{-\left(\frac{u}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)e^{-\left(\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&=e^{-\left(\frac{u}{1+v}+\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\end{align}$$
-e, notando que as indicadoras são iguais a um quando $u,v>0$, teremos
+As matrizes jacobiana são
 
+$$\mathcal{J}_{g_1^{-1}}(\boldsymbol{t})=\left(\begin{array}{cc} 1 & 0  \\ 0 & -\frac{1}{2\sqrt{t_2}} \end{array}\right),\;\;\mathcal{J}_{g_2^{-1}}(\boldsymbol{t})=\left(\begin{array}{cc} 1 & 0  \\ 0 & \frac{1}{2\sqrt{t_2}} \end{array}\right)$$
+Deste modo,
 
-$$\begin{align}f_{U,V}(u,v)=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(u\right)I_{(0,\infty)}\left(v\right)\end{align}$$
+$$\begin{align}f_{\mathbf{T}}(\boldsymbol{t})&=f_{\boldsymbol{X}}(g_1^{-1}(t_1,t_2))\left|\det \mathcal{J}_{g^{-1}_1}(\boldsymbol{t})\right|+f_{\boldsymbol{X}}(g_2^{-1}(t_1,t_2))\left|\det \mathcal{J}_{g^{-1}_2}(\boldsymbol{t})\right|\\&=\frac{1}{2\pi}e^{-\frac{1}{2}(t_1^2+t_2)}I_{B_1}(\boldsymbol{t})\left|-\frac{1}{2\sqrt{t_2}}\right|+\frac{1}{2\pi}e^{-\frac{1}{2}(t_1^2+t_2)}I_{B_2}(\boldsymbol{t})\left|\frac{1}{2\sqrt{t_2}}\right|\\&=\frac{1}{2\pi\sqrt{t_2}}e^{-\frac{1}{2}(t_1^2+t_2)},\end{align}$$
+para $t_1\in\mathbb{R}$ e $t_2>0$.
 :::
 
-::: {#exr-}
-Sejam $X$ e $Y$ variáveis aleatórias independentes, ambas com distribuição Gama de parâmetros $\a$ e $b$, especificamente $X \sim \text{Gama}(a, 1)$ e $Y \sim \text{Gama}(b, 1)$. Considere as seguintes transformações:$$U = X + Y \quad \text{e} \quad V = \frac{X}{X+Y}$$Determine a densidade conjunta $f_{U,V}(u, v)$.Verifique se $U$ e $V$ são independentes.Identifique as distribuições marginais de $U$ e $V$
+Para estas notas, estamos interessados no seguinte caso. Seja $X_1,\ldots,X_n$ uma amostra de variáveis aleatórias contínuas com densidade conjunta conhecida. Defina $T=g(\boldsymbol{X})$, onde $g:\mathbb{R}^n\to \mathbb{R}^m$, com $m<n$. Como $m<n$, não existe inversa. Como solução, considere a variável $Y=(\boldsymbol{X}^*, T)$, onde $\boldsymbol{X}^*=(X_1,\ldots,X_{n-m})$, e a função $v(\boldsymbol{x})=(x_1,\ldots,x_{n-m}, g(\boldsymbol{x}))$. Suponha ainda que existe uma partição $A_1,\ldots,A_p$ do suporte tal que é possível reescrever $v(\boldsymbol{x})$ como
 
-**Nota** A função densidade da distribuição Gamma($a,b$) é
-$$f(x)=\frac{b^a}{\Gamma(a)}x^{a-1}e^{-bx}I_{(0,\infty)}(x),$$
-com $a,b>0$.
-:::
+$$v(\boldsymbol{x})=\sum_{i=1}^p v_i(\boldsymbol{x})I_{A_i}(\boldsymbol{x}),$$
+onde $v_i(.)$ é um difeomorfismo em $A_i$ com imagem em $B_i$. Então, pelo que já foi discutido, teremos que
 
+$$f_{\boldsymbol{Y}}(\boldsymbol{y})=\sum_{i=1}^pf_{\boldsymbol{X}}(v_i^{-1}(\boldsymbol{y}))|\det\mathcal{J}_{v^{-1}_i}(\boldsymbol{y})|I_{B_i}(\boldsymbol{y})$$
+Contudo, observe que
+$$\mathcal{J}_{v^{-1}_i}(\boldsymbol{y})=\left(\begin{array}{c|c}\mathbf{I}_{n-m\times n-m} & \boldsymbol{0}_{n-m\times m}\\ \hline \cdots & \mathcal{J}_{g^{-1}_i}(\boldsymbol{y})\end{array}\right)$$
+onde $\mathcal{J}_{g^{-1}_i}(\boldsymbol{y})$ é a matriz de derivadas parciais de $g^{-1}_i(\boldsymbol{y})$ com relação a $\boldsymbol{t}$. Visto que  
+$$\det \mathcal{J}_{v^{-1}_i}(\boldsymbol{y})=\det\mathcal{J}_{g_i^{-1}}(\boldsymbol{y})$$
+Como $v_i^{-1}(\boldsymbol{y})=(x^*,g_i^{-1}(\boldsymbol{x}^*,\boldsymbol{t}))$, teremos que
 
-### Caso vetorial com $g:\mathbb{R}^n\rightarrow\mathbb{R}^n$, com $n>m$
-Considere o agora que $g:\mathbb{R}^n\rightarrow\mathbb{R}^m$, onde $n>m$. Nesse caso, $\textbf{Y}=g(\textbf{X})$ ainda é um vetor aleatório, mas não podemos aplicar a integral por substitição $g(.)$ não tem inversa. Neste caso, adicionamos um vetor $\textbf{W}=h(X)$ de dimensão $n−m$ tal que a função $$g_*(\textbf{X})=(g(\textbf{X}),h(\textbf{X}))=(\textbf{y},\textbf{w})$$ tenha inversa. Então, obtemos a densidade conjunta de $(\textbf{Y},\textbf{W})$ através do método discutido anteriormente, ou seja
+$$f_{\boldsymbol{X}^*,\boldsymbol{T}}( \boldsymbol{x}^*,\boldsymbol{t})=\sum_{i=1}^p f_{\boldsymbol{X}}(\boldsymbol{x}^*,g^{-1}_i(\boldsymbol{x}^*,\boldsymbol{t}))|\det\mathcal{J}_{g^{-1}_i}(\boldsymbol{t})|I_{B_i}(\boldsymbol{x}^*,\boldsymbol{t})$$
 
-$$f_{\textbf{Y},\textbf{W}}(\textbf{y},\textbf{w})=f_X(g_ *^{−1}(\textbf{y},\textbf{w}))|\det \mathcal{J}g_ *^{−1}|.$$
-Em seguida, podemos encontrar a densidade marginal de $\textbf{Y}$
- integrando a conjunta acima em $\textbf{W}$:
+Esta densidade conjunta $f_{\mathbf{X}^*, \mathbf{T}}$ é o elemento fundamental para o estudo de amostras co-suficientes. A partir dela, podemos obter a densidade condicional $f_{\mathbf{X}^* | \mathbf{T}}$ através da razão com a marginal de $\mathbf{T}$
 
-$$f_\textbf{Y}(\textbf{y})=\int f_\textbf{X}(g_*^{−1}(\textbf{y},\textbf{w}))|\det\mathcal{J}g_*^{-1}(\textbf{y},\textbf{w})|d\textbf{w}.$$
 ::: {#exm-}
-**Soma de duas variáveis aletórias contínuas independentes.** Sejam $X_1,X_2$ variáveis aleatórias independentes e considere o problema de encontrar a função densidade de $Y=X_1+X_2$.
+Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com distribuição $\text{Exponencial}(\lambda)$, ou seja, 
 
-Como $y=g(x_1,x_2)=x_1+x_2$ não tem inversa, vamos utilizar a função $g_*(x_1,x_2)=(x_1+x_2,x_2)=(y,w)$ ( como a escolha de $w=x_2$ é arbitrária, aqui o fizemos de modo conveniente). Teremos que
+$$f_{X_i}(x_i) = \lambda e^{-\lambda x_i} I_{(0, \infty)}(x_i).$$ 
 
-$$\begin{cases}
-y&= x_1+x_2\\ w &= x_1 \end{cases}\Rightarrow\begin{cases}x_1&=y-w\\ x_2&=w\end{cases}$$
+Queremos encontrar a distribuição de $X_1,T$ onde $T = X_1 + X_2$.
 
-O determinante da matriz Jacobiana é
+Seja $T = X_1 + X_2$ (nossa estatística) e $X^* = X_1$ (nossa variável auxiliar). A transformação $v(x_1, x_2) = (x_1, x_1 + x_2)$ possui inversa:$x_1 = x^*$, $x_2 = t - x^*$. 
+A matriz Jacobiana da inversa $v^{-1}(x^*, t)$ é
 
-$$\det\mathcal{J}g_*^{-1}=\left|\begin{array}{cc}\frac{\partial{x_1}}{\partial{y}} & \frac{\partial{x_1}}{\partial{w}} \\ \frac{\partial{x_2}}{\partial{y}} & \frac{\partial{x_2}}{\partial{w}} \end{array}\right|=\det\left|\begin{array}{cc}1 & -1 \\ 0 & 1\end{array}\right|=1$$
+$$\mathcal{J}_{v^{-1}}(x^*, t) = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix} \implies |\det \mathcal{J}| = 1$$
 
-(aqui, fica claro que $w=x_2$ foi escolhido de modo a simplificar o derteminante), logo
+Como a densidade conjunta original é 
+$$f_{X_1, X_2}(x_1, x_2) = \lambda^2 e^{-\lambda(x_1+x_2)},$$
+teremos que 
 
-$$f_{Y,W}(y,w)=f_{X_1}(y-w)f_{X_2}(w)$$
-e a função densidade desejada é
-
-$$f_{Y}(y)=\int_{\mathbb{R}}f_{X_1}(y-w)f_{X_2}(w)dw.$$
-
+$$f_{X^*, T}(x^*, t) =  \lambda^2 e^{-\lambda t} I_{(0, t)}(x^*),$$
+com $t>0$.
 :::
 
 ::: {#exr-}
-Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com distribuição Exponencial(1), cuja função densidade é 
-$$f(x)=e^{-x}I_{(0,\infty)}(x).$$
-
-Encontre a função densidade de $Y=X_1+X_2$.
+Sejam $X_1, \ldots, X_n$ variáveis aleatórias independentes e identicamente distribuídas (i.i.d.) com distribuição $\text{Uniforme}(0, \theta)$, onde $\theta > 0$ é um parâmetro desconhecido. Considere a estatística $T = \max(X_1, \ldots, X_n)$. Definindo $X^* = (X_1, \ldots, X_{n-1})$, encontre a densidade conjunta $f_{X^*, T}(x_1, \ldots, x_{n-1}, t)$.
 :::
 
-
-::: {#exr-}
-Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com distribuição Uniforme(0,1), cuja função densidade é
-
-$$f(x)=I_{(0,1)}(x)$$
-Encontre a função densidade de $Y=X_1+X_2$.
-:::
-
-### Casos especiais
-
-::: {#exr-}
-**Soma de normais independentes.** 
-
-a) Sejam $X_1,X_2$ variáveis aleatórias independentes com $X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)$. Mostre que $Y=X_1+X_2\sim\hbox{Normal}(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$.
-
-b) Sejam $X_1,\ldots,X_n$ variáveis aleatórias independentes com $X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)$. Mostre por indução que $Y=X_1+\cdots+X_n\sim\hbox{Normal}(\sum_{i=1}^n \mu_i,\sum_{i=1}^n \sigma^2_i)$
-:::
-
-::: {#exr-}
-**Distribuição Chi Quadrado.** A função densidade da distribuição $\chi^2_\nu$ é 
-
-$$f(x) = \frac{1}{2^{\nu/2} \Gamma(\nu/2)} x^{\nu/2 - 1} e^{-x/2}I_{(0,\infty)}(x),$$
-onde $\nu>0$.
-
-a) Sejam $X_1,X_2$ variáveis aleatórias independentes com $X_i\sim\chi^2_{\nu_i}$. Mostre que $Y=X_1+X_2\sim\chi^2_{\nu_1+\nu_2}$.
-
-b) Sejam $X_1,\ldots,X_n$ variáveis aleatórias independentes com $X_i\sim\chi^2_{\nu_i}$. Mostre, por indução, que $Y=\sum_{i=1}^{n}X_i\sim\chi^2_{\sum_{i=1}^n \nu_i}$.
-
-c) Sejam $Z_i\sim\hbox{Normal}(0,1)$ variáveis independentes. Sabendo que $Z_i^2\sim\chi^2_1$, qual é a distribuição de $Z_1^2+\cdots+Z_n^2?$
-:::
-
-::: {#exr-}
-**Distribuição t-Student.** Sejam $X\sim\hbox{Normal}(0,1)$ e $Y\sim\chi^2_{\nu}$ variáveis independentes. Mostre que a função densidade de 
-
-$$T=\frac{X}{\sqrt{Y/\nu}}$$
-é
-
-$$f(t)= \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi} \, \Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\frac{\nu+1}{2}}I_\mathbb{R}(t).$$
-
-**Sugestão.** Considere a função $g_*(x,y)=(x/\sqrt{y/\nu}, y)=(t,w)$. 
-:::
-
-::: {#exr-f-snedecor}
-**Distribuição F de Snedecor.** Sejam $U$ e $V$ variáveis aleatórias independentes tais que $U \sim \chi^2_{\nu_1}$ e $V \sim \chi^2_{\nu_2}$. A distribuição F de Snedecor com $\nu_1$ e $\nu_2$ graus de liberdade é definida pela transformação:$$W = \frac{U/\nu_1}{V/\nu_2}$$
-
-a) Para encontrar a densidade de $W$, defina uma variável auxiliar $Z = V$. Encontre a densidade conjunta $f_{W,Z}(w, z)$ utilizando o método do Jacobiano.
-
-b) Mostre que a densidade marginal de $W$ é dada por:$$f_W(w) = \frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)} \left(\frac{\nu_1}{\nu_2}\right)^{\frac{\nu_1}{2}} \frac{w^{\frac{\nu_1}{2}-1}}{\left(1 + \frac{\nu_1}{\nu_2}w\right)^{\frac{\nu_1+\nu_2}{2}}} I_{(0, \infty)}(w)$$
-
-c) Como a distribuição $F$ se relaciona com a distribuição $t$ de Student? (Dica: Observe a definição de $T$ no exercício anterior e considere o que ocorre com $T^2$).:::

@@ -169,12 +169,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#transformação-de-uma-única-variável" id="toc-transformação-de-uma-única-variável" class="nav-link active" data-scroll-target="#transformação-de-uma-única-variável"><span class="header-section-number">1.1</span> Transformação de uma única variável</a></li>
-  <li><a href="#transformação-para-várias-variáveis" id="toc-transformação-para-várias-variáveis" class="nav-link" data-scroll-target="#transformação-para-várias-variáveis"><span class="header-section-number">1.2</span> Transformação para várias variáveis</a>
-  <ul class="collapse">
-  <li><a href="#caso-vetorial-com-g-invertível" id="toc-caso-vetorial-com-g-invertível" class="nav-link" data-scroll-target="#caso-vetorial-com-g-invertível"><span class="header-section-number">1.2.1</span> Caso vetorial com <span class="math inline">\(g\)</span> invertível</a></li>
-  <li><a href="#caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" id="toc-caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" class="nav-link" data-scroll-target="#caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm"><span class="header-section-number">1.2.2</span> Caso vetorial com <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^n\)</span>, com <span class="math inline">\(n&gt;m\)</span></a></li>
-  <li><a href="#casos-especiais" id="toc-casos-especiais" class="nav-link" data-scroll-target="#casos-especiais"><span class="header-section-number">1.2.3</span> Casos especiais</a></li>
-  </ul></li>
+  <li><a href="#transformação-para-várias-variáveis" id="toc-transformação-para-várias-variáveis" class="nav-link" data-scroll-target="#transformação-para-várias-variáveis"><span class="header-section-number">1.2</span> Transformação para várias variáveis</a></li>
   </ul>
 </nav>
     </div>
@@ -200,7 +195,7 @@ window.Quarto = {
 </header>
 
 
-<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis aleatórias cuja função densidade conjunta é conhecida. Seja <span class="math inline">\(T(\textbf{X})\in\mathbb{R}^m\)</span>, com <span class="math inline">\(m\leq n\)</span>, uma estatística. O método do jacobiano permite encontrar a função densidade de <span class="math inline">\(X_1,\ldots,X_{n-m},T\)</span>.</p>
+<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis aleatórias cuja função densidade conjunta é conhecida. Seja <span class="math inline">\(T(\boldsymbol{X})\in\mathbb{R}^m\)</span>, com <span class="math inline">\(m\leq n\)</span>, uma estatística. O método do jacobiano permite encontrar a função densidade de <span class="math inline">\(X_1,\ldots,X_{n-m},T\)</span>.</p>
 <p>Neste capítulo vamos apresentar o método do jacobiano.</p>
 <section id="transformação-de-uma-única-variável" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="transformação-de-uma-única-variável"><span class="header-section-number">1.1</span> Transformação de uma única variável</h2>
@@ -233,19 +228,19 @@ window.Quarto = {
 </section>
 <section id="transformação-para-várias-variáveis" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="transformação-para-várias-variáveis"><span class="header-section-number">1.2</span> Transformação para várias variáveis</h2>
-<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis com função densidade conjunta conhecida. Considere uma transformação <span class="math inline">\(\mathbf{T} = g(\mathbf{X})\)</span>, onde <span class="math inline">\(g: \mathbb{R}^n \to \mathbb{R}^n\)</span> é um difeomorfismo (ou seja, <span class="math inline">\(g\)</span> é biunívoca, diferenciável e sua inversa <span class="math inline">\(g^{-1}\)</span> também é diferenciável).Então, o resultado da seção anterior pode ser generalizado para</p>
-<p><span class="math display">\[f_\mathbf{T}(\textbf{t})=\frac{\partial}{\partial \textbf{t}}P(g(\textbf{X})\leq \textbf{t})=f_{\textbf{X}}(g^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}}(\textbf{t})\right|\]</span> onde <span class="math inline">\(\mathcal{J}g^{-1}(\textbf{t})\)</span> é denominada <strong>matriz Jacobiana</strong>, cujo o elemento <span class="math inline">\((i,j)\)</span> é dado por <span class="math inline">\(\frac{\partial x_i}{\partial t_j}.\)</span></p>
+<p>Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis com função densidade conjunta conhecida. Considere uma transformação <span class="math inline">\(\mathbf{T} = g(\mathbf{X})\)</span>, onde <span class="math inline">\(g: \mathbb{R}^n \to \mathbb{R}^n\)</span> é um difeomorfismo (ou seja, <span class="math inline">\(g\)</span> é biunívoca, diferenciável e sua inversa <span class="math inline">\(g^{-1}\)</span> também é diferenciável). Então, o resultado da seção anterior pode ser generalizado para</p>
+<p><span class="math display">\[f_\mathbf{T}(\boldsymbol{t})=\frac{\partial}{\partial \boldsymbol{t}}P(g(\boldsymbol{X})\leq \boldsymbol{t})=f_{\boldsymbol{X}}(g^{-1}(\boldsymbol{t}))\left|\det\mathcal{J}_{g^{-1}}(\boldsymbol{t})\right|\]</span> onde <span class="math inline">\(\mathcal{J}g^{-1}(\boldsymbol{t})\)</span> é denominada <strong>matriz Jacobiana</strong>, cujo o elemento <span class="math inline">\((i,j)\)</span> é dado por <span class="math inline">\(\frac{\partial x_i}{\partial t_j}.\)</span></p>
 <div id="exm-" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.3</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Normal(0,1). Vamos encontrar a função densidade conjunta de <span class="math inline">\(\textbf{T}=(X_1+X_2,X_1−X_2)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.3</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Normal(0,1). Vamos encontrar a função densidade conjunta de <span class="math inline">\(\boldsymbol{T}=(X_1+X_2,X_1−X_2)\)</span>.</p>
 <p>Primeiro, temos que encontrar a função inversa:</p>
 <p><span class="math display">\[\begin{array}{c}
 T_1=X_1+X_2\\
 T_2=X_1-X_2\\
 \end{array} \Leftrightarrow \begin{array}{c}X_1=0,5(T_1+T_2)\\ X_2=0,5(T_1-T_2)\end{array}\]</span></p>
 <p>e o Jacobiano da transformação é dado por</p>
-<p><span class="math display">\[\mathcal{J}_{g^{-1}}(\textbf{t})=\left[\begin{array}{cc} 0,5 &amp; 0,5 \\ 0,5 &amp; - 0,5 \end{array}\right],\]</span></p>
+<p><span class="math display">\[\mathcal{J}_{g^{-1}}(\boldsymbol{t})=\left[\begin{array}{cc} 0,5 &amp; 0,5 \\ 0,5 &amp; - 0,5 \end{array}\right],\]</span></p>
 <p>cujo determinante é igual a -1/2. Logo,</p>
-<p><span class="math display">\[\begin{align}f_\textbf{T}(\textbf{t})&amp;=f_{X_1}(0,5(y_1+y_2)f_{X_2}(0,5(y_1−y_2)\frac{1}{2}\\&amp;=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1+y_2)]^2}I_{\mathbb{R}}(0,5(y_1+y_2))\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(y_1-y_2)]^2}I_{\mathbb{R}}(0,5(y_1-y_2))\frac{1}{2}\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{8}[(y_1-y_2)^2+(y_1+y_2)^2]}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2)\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{4}(y_1^2+y_2^2)}I_{\mathbb{R}}(y_1)I_{\mathbb{R}}(y_2).\end{align}\]</span> Podemos notar que a densidade conjunta fatora em duas normais, ou seja <span class="math inline">\(Y_1\)</span> e <span class="math inline">\(Y_2\)</span> são independentes com marginais Normal(0,2).</p>
+<p><span class="math display">\[\begin{align}f_\boldsymbol{T}(\boldsymbol{t})&amp;=f_{X_1}(0,5(t_1+t_2))f_{X_2}(0,5(t_1−t_2))\frac{1}{2}\\&amp;=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(t_1+t_2)]^2}I_{\mathbb{R}}(0,5(t_1+t_2))\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}[0,5(t_1-t_2)]^2}I_{\mathbb{R}}(0,5(t_1-t_2))\frac{1}{2}\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{8}[(t_1-t_2)^2+(t_1+t_2)^2]}I_{\mathbb{R}}(t_1)I_{\mathbb{R}}(t_2)\\&amp;=\frac{1}{4\pi}e^{-\frac{1}{4}(t_1^2+t_2^2)}I_{\mathbb{R}}(t_1)I_{\mathbb{R}}(t_2).\end{align}\]</span> Podemos notar que a densidade conjunta fatora em duas normais, ou seja <span class="math inline">\(T_1\)</span> e <span class="math inline">\(T_2\)</span> são independentes com marginais Normal(0,2).</p>
 </div>
 <div id="exr-" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1.3</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Normal(0,1).</p>
@@ -254,97 +249,43 @@ T_2=X_1-X_2\\
 <li><p>Quais são os valores de <span class="math inline">\(a\)</span> tais que <span class="math inline">\(Y_1\)</span> é independente de <span class="math inline">\(Y_2\)</span>?</p></li>
 </ol>
 </div>
-<p>De modo análogo, para uma função <span class="math inline">\(g(.)\)</span> contínua definida por <span class="math display">\[g(\textbf{x})=\sum_{i=1}^p g_i(\textbf{x})I_{A_i}(\textbf{x})\]</span> onde <span class="math inline">\(A_1,\ldots,A_p\)</span> é uma partição do suporte de <span class="math inline">\(\textbf{X}\)</span> e <span class="math inline">\(g_i(\textbf{x})\)</span> admite inversa se <span class="math inline">\(\textbf{x}\in A_i\)</span>, então</p>
-<p><span class="math display">\[f_T(\textbf{t})=\sum_{i=1}^p f_\textbf{X}(g_i^{-1}(\textbf{t}))\left|\det\mathcal{J}_{g^{-1}_i}(\textbf{t})\right|I_{B_i}(\textbf{t}),\]</span> onde <span class="math inline">\(B_i=\{\textbf{t}:g^{-1}_i(\textbf{t})\in A_i\}\)</span>.</p>
+<p>De modo análogo, para uma função <span class="math inline">\(g(.)\)</span> contínua definida por <span class="math display">\[g(\boldsymbol{x})=\sum_{i=1}^p g_i(\boldsymbol{x})I_{A_i}(\boldsymbol{x})\]</span> onde <span class="math inline">\(A_1,\ldots,A_p\)</span> é uma partição do suporte de <span class="math inline">\(\boldsymbol{X}\)</span> e <span class="math inline">\(g_i(\boldsymbol{x})\)</span> admite inversa se <span class="math inline">\(\boldsymbol{x}\in A_i\)</span>, então</p>
+<p><span class="math display">\[f_T(\boldsymbol{t})=\sum_{i=1}^p f_\boldsymbol{X}(g_i^{-1}(\boldsymbol{t}))\left|\det\mathcal{J}_{g^{-1}_i}(\boldsymbol{t})\right|I_{B_i}(\boldsymbol{t}),\]</span> onde <span class="math inline">\(B_i=\{\boldsymbol{t}:g^{-1}_i(\boldsymbol{t})\in A_i\}\)</span>.</p>
 <div id="exm-" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1.4</strong></span> Seja <span class="math display">\[f_{\boldsymbol{X}}(x_1,x_2)=\frac{1}{2\pi}e^{-\frac{1}{2}(x_1^2+x_2^2)},\]</span> onde <span class="math inline">\((x_1,x_2)\in\mathbb{R}^2\)</span>. Seja <span class="math inline">\(T(x_1,x_2)=(x_1,x_2^2)\)</span>.</p>
+<p>Observe que <span class="math inline">\(t_1=x_1\)</span> possui inversa imediada, enquanto que <span class="math inline">\(t_2=x_2^2\)</span> não é injetoraem <span class="math inline">\(\mathbb{R}\)</span>, exigindo assim uma partição do suporte onde a função é monótona. Portanto, definimos a partição <span class="math inline">\(A_1=\{(x_1,x_2):x_1\in\mathbb{R},x_2&lt;0\}\)</span> e <span class="math inline">\(A_2=\{(x_1,x_2):x_1\in\mathbb{R},x_2&gt;0\}\)</span>. Teremos que:</p>
+<ul>
+<li>Para <span class="math inline">\((x_1,x_2)\in A_1\)</span>:</li>
+</ul>
+<p><span class="math display">\[(x_1,x_2)=g_1^{-1}(t_1,t_2)=(t_1,-\sqrt{t_2})\]</span> com <span class="math inline">\(B_1=\{(t_1,t_2):t_1\in\mathbb{R},t_2&gt;0\}\)</span></p>
+<ul>
+<li>Para <span class="math inline">\((x_1,x_2)\in A_2\)</span>:</li>
+</ul>
+<p><span class="math display">\[(x_1,x_2)=g_2^{-1}(t_1,t_2)=(t_1,\sqrt{t_2})\]</span> com <span class="math inline">\(B_2=\{(t_1,t_2):t_1\in\mathbb{R},t_2&gt;0\}\)</span>.</p>
+<p>As matrizes jacobiana são</p>
+<p><span class="math display">\[\mathcal{J}_{g_1^{-1}}(\boldsymbol{t})=\left(\begin{array}{cc} 1 &amp; 0  \\ 0 &amp; -\frac{1}{2\sqrt{t_2}} \end{array}\right),\;\;\mathcal{J}_{g_2^{-1}}(\boldsymbol{t})=\left(\begin{array}{cc} 1 &amp; 0  \\ 0 &amp; \frac{1}{2\sqrt{t_2}} \end{array}\right)\]</span> Deste modo,</p>
+<p><span class="math display">\[\begin{align}f_{\mathbf{T}}(\boldsymbol{t})&amp;=f_{\boldsymbol{X}}(g_1^{-1}(t_1,t_2))\left|\det \mathcal{J}_{g^{-1}_1}(\boldsymbol{t})\right|+f_{\boldsymbol{X}}(g_2^{-1}(t_1,t_2))\left|\det \mathcal{J}_{g^{-1}_2}(\boldsymbol{t})\right|\\&amp;=\frac{1}{2\pi}e^{-\frac{1}{2}(t_1^2+t_2)}I_{B_1}(\boldsymbol{t})\left|-\frac{1}{2\sqrt{t_2}}\right|+\frac{1}{2\pi}e^{-\frac{1}{2}(t_1^2+t_2)}I_{B_2}(\boldsymbol{t})\left|\frac{1}{2\sqrt{t_2}}\right|\\&amp;=\frac{1}{2\pi\sqrt{t_2}}e^{-\frac{1}{2}(t_1^2+t_2)},\end{align}\]</span> para <span class="math inline">\(t_1\in\mathbb{R}\)</span> e <span class="math inline">\(t_2&gt;0\)</span>.</p>
 </div>
-<section id="caso-vetorial-com-g-invertível" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="caso-vetorial-com-g-invertível"><span class="header-section-number">1.2.1</span> Caso vetorial com <span class="math inline">\(g\)</span> invertível</h3>
-<p>Assim como no caso discreto, a extensão para vetores também é natural. Seja <span class="math inline">\(\textbf{X}\)</span> um vetor aleatório de comprimento <span class="math inline">\(n\)</span> e considere a nova variável <span class="math inline">\(\textbf{Y}=g(X)\)</span>, onde <span class="math inline">\(g:\mathbb{R}^n\rightarrow \mathbb{R}^m\)</span> é uma função real. Então</p>
-<p><span class="math display">\[P(\textbf{Y}\in A)=P(g(\textbf{X})\in A)=\int_{\{\textbf{x}:g(\textbf{x})\in A\}}f_\textbf{X}(\textbf{x})d\textbf{x}.\]</span></p>
-<p>Agora, suponha que <span class="math inline">\(g(.)\)</span> possui inversa (o que implica que <span class="math inline">\(g:\mathbb{R}^n\rightarrow \mathbb{R}^n\)</span>). Então, pelo método da integral por substituição, teremos que <span class="math inline">\(\textbf{u}=g^{-1}(\textbf{y})\)</span>, <span class="math inline">\(d\textbf{x}=|\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}\)</span> e <span class="math inline">\(\{\textbf{x}:g(\textbf{x})\in A\}=\{\textbf{u}\in A\}\)</span>, o que implica em</p>
-<p><span class="math display">\[P(\textbf{Y}\in A)=\int_{A}f_\textbf{X}(g^{-1}(\textbf{u})|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.\]</span></p>
-<p>onde <span class="math inline">\(\mathcal{J}g^{-1}(\textbf{u})\)</span> é denominada <strong>matriz Jacobiana</strong>, cujo o elemento <span class="math inline">\((i,j)\)</span> é dado por <span class="math display">\[\mathcal{J}_{i,j}=\frac{\partial x_i}{\partial u_j}.\]</span></p>
-<p>Em particular, teremos que</p>
-<p><span class="math display">\[F_{\textbf{Y}}(\textbf{y})=\int_{-\infty}^{y_1}\cdots \int_{-\infty}^{y_n}f_\textbf{X}(g^{-1}(\textbf{u}))|\det\mathcal{J}g^{-1}(\textbf{u})|d\textbf{u}.\]</span></p>
-<p>Portanto, concluímos que <span class="math display">\[f_\textbf{Y}(\textbf{y})=f_\textbf{X}(g^{−1}(\textbf{y}))|\det\mathcal{J}g^{-1}(\textbf{y})|.\]</span></p>
+<p>Para estas notas, estamos interessados no seguinte caso. Seja <span class="math inline">\(X_1,\ldots,X_n\)</span> uma amostra de variáveis aleatórias contínuas com densidade conjunta conhecida. Defina <span class="math inline">\(T=g(\boldsymbol{X})\)</span>, onde <span class="math inline">\(g:\mathbb{R}^n\to \mathbb{R}^m\)</span>, com <span class="math inline">\(m&lt;n\)</span>. Como <span class="math inline">\(m&lt;n\)</span>, não existe inversa. Como solução, considere a variável <span class="math inline">\(Y=(\boldsymbol{X}^*, T)\)</span>, onde <span class="math inline">\(\boldsymbol{X}^*=(X_1,\ldots,X_{n-m})\)</span>, e a função <span class="math inline">\(v(\boldsymbol{x})=(x_1,\ldots,x_{n-m}, g(\boldsymbol{x}))\)</span>. Suponha ainda que existe uma partição <span class="math inline">\(A_1,\ldots,A_p\)</span> do suporte tal que é possível reescrever <span class="math inline">\(v(\boldsymbol{x})\)</span> como</p>
+<p><span class="math display">\[v(\boldsymbol{x})=\sum_{i=1}^p v_i(\boldsymbol{x})I_{A_i}(\boldsymbol{x}),\]</span> onde <span class="math inline">\(v_i(.)\)</span> é um difeomorfismo em <span class="math inline">\(A_i\)</span> com imagem em <span class="math inline">\(B_i\)</span>. Então, pelo que já foi discutido, teremos que</p>
+<p><span class="math display">\[f_{\boldsymbol{Y}}(\boldsymbol{y})=\sum_{i=1}^pf_{\boldsymbol{X}}(v_i^{-1}(\boldsymbol{y}))|\det\mathcal{J}_{v^{-1}_i}(\boldsymbol{y})|I_{B_i}(\boldsymbol{y})\]</span> Contudo, observe que <span class="math display">\[\mathcal{J}_{v^{-1}_i}(\boldsymbol{y})=\left(\begin{array}{c|c}\mathbf{I}_{n-m\times n-m} &amp; \boldsymbol{0}_{n-m\times m}\\ \hline \cdots &amp; \mathcal{J}_{g^{-1}_i}(\boldsymbol{y})\end{array}\right)\]</span> onde <span class="math inline">\(\mathcal{J}_{g^{-1}_i}(\boldsymbol{y})\)</span> é a matriz de derivadas parciais de <span class="math inline">\(g^{-1}_i(\boldsymbol{y})\)</span> com relação a <span class="math inline">\(\boldsymbol{t}\)</span>. Visto que<br>
+<span class="math display">\[\det \mathcal{J}_{v^{-1}_i}(\boldsymbol{y})=\det\mathcal{J}_{g_i^{-1}}(\boldsymbol{y})\]</span> Como <span class="math inline">\(v_i^{-1}(\boldsymbol{y})=(x^*,g_i^{-1}(\boldsymbol{x}^*,\boldsymbol{t}))\)</span>, teremos que</p>
+<p><span class="math display">\[f_{\boldsymbol{X}^*,\boldsymbol{T}}( \boldsymbol{x}^*,\boldsymbol{t})=\sum_{i=1}^p f_{\boldsymbol{X}}(\boldsymbol{x}^*,g^{-1}_i(\boldsymbol{x}^*,\boldsymbol{t}))|\det\mathcal{J}_{g^{-1}_i}(\boldsymbol{t})|I_{B_i}(\boldsymbol{x}^*,\boldsymbol{t})\]</span></p>
+<p>Esta densidade conjunta <span class="math inline">\(f_{\mathbf{X}^*, \mathbf{T}}\)</span> é o elemento fundamental para o estudo de amostras co-suficientes. A partir dela, podemos obter a densidade condicional <span class="math inline">\(f_{\mathbf{X}^* | \mathbf{T}}\)</span> através da razão com a marginal de <span class="math inline">\(\mathbf{T}\)</span></p>
 <div id="exm-" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.5</strong></span> Sejam <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> variáveis aleatórias independentes com distribuição Exponencial(1). Vamos determinar a distribuição conjunta de <span class="math inline">\(U=X+Y\)</span> e <span class="math inline">\(V=Y/X\)</span>.</p>
-<p>Como <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> são independentes, sua densidade conjunta é <span class="math display">\[f(x,y)=f_X(x)f_Y(y)=e^{-x}e^{-y}I_{(0,\infty)}(x)I_{(0,\infty)}(y).\]</span></p>
-<p>Vamos escrever <span class="math inline">\((x,y)\)</span> como função de <span class="math inline">\((u,v)\)</span>. Primeiro, <span class="math display">\[u=x+y\Rightarrow x=u-y.\]</span> Substituindo <span class="math inline">\(x=u-y\)</span> em <span class="math inline">\(v=y/x\)</span>, teremos que</p>
-<p><span class="math display">\[y=vx=v(u-y)\Rightarrow y(1+v)=vu\Rightarrow y=\frac{uv}{1+v}\]</span> logo <span class="math display">\[\begin{cases}
-x=\frac{u}{1+v}\\
-y=\frac{uv}{1+v}
-\end{cases}\]</span> o que implica na matriz jacobiana</p>
-<p><span class="math display">\[\mathcal{J}=\left|\begin{array}{cc}\frac{\partial x}{\partial u} &amp; \frac{\partial x}{\partial v}\\ \frac{\partial y}{\partial u} &amp; \frac{\partial y}{\partial v} \end{array}\right|=\left|\begin{array}{cc}\frac{1}{1+v}&amp;-\frac{u}{(1+v)^2 } \\ \frac{v}{1+v} &amp; \frac{u}{(1+v)^2}\end{array}\right|\]</span></p>
-<p>cujo módulo do determinante é <span class="math display">\[|\det\mathcal{J}| = \left| \frac{u}{(1+v)^3} - \left( -\frac{uv}{(1+v)^3} \right) \right| = \left| \frac{u(1+v)}{(1+v)^3} \right| = \frac{u}{(1+v)^2}\]</span> Então,</p>
-<p><span class="math display">\[\begin{align}f_{U,V}(u,v)&amp;=f_X\left(\frac{u}{1+v}\right)f_Y\left(\frac{uv}{1+v}\right)|\det\mathcal{J}|\\&amp;=e^{-\left(\frac{u}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)e^{-\left(\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&amp;=e^{-\left(\frac{u}{1+v}+\frac{uv}{1+v}\right)}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\frac{u}{(1+v)^2}\\&amp;=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(\frac{u}{1+v}\right)I_{(0,\infty)}\left(\frac{uv}{1+v}\right)\end{align}\]</span> e, notando que as indicadoras são iguais a um quando <span class="math inline">\(u,v&gt;0\)</span>, teremos</p>
-<p><span class="math display">\[\begin{align}f_{U,V}(u,v)=\frac{u}{(1+v)^2}e^{-u}I_{(0,\infty)}\left(u\right)I_{(0,\infty)}\left(v\right)\end{align}\]</span></p>
+<p><span class="theorem-title"><strong>Example 1.5</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição <span class="math inline">\(\text{Exponencial}(\lambda)\)</span>, ou seja,</p>
+<p><span class="math display">\[f_{X_i}(x_i) = \lambda e^{-\lambda x_i} I_{(0, \infty)}(x_i).\]</span></p>
+<p>Queremos encontrar a distribuição de <span class="math inline">\(X_1,T\)</span> onde <span class="math inline">\(T = X_1 + X_2\)</span>.</p>
+<p>Seja <span class="math inline">\(T = X_1 + X_2\)</span> (nossa estatística) e <span class="math inline">\(X^* = X_1\)</span> (nossa variável auxiliar). A transformação <span class="math inline">\(v(x_1, x_2) = (x_1, x_1 + x_2)\)</span> possui inversa:<span class="math inline">\(x_1 = x^*\)</span>, <span class="math inline">\(x_2 = t - x^*\)</span>. A matriz Jacobiana da inversa <span class="math inline">\(v^{-1}(x^*, t)\)</span> é</p>
+<p><span class="math display">\[\mathcal{J}_{v^{-1}}(x^*, t) = \begin{pmatrix} 1 &amp; 0 \\ -1 &amp; 1 \end{pmatrix} \implies |\det \mathcal{J}| = 1\]</span></p>
+<p>Como a densidade conjunta original é <span class="math display">\[f_{X_1, X_2}(x_1, x_2) = \lambda^2 e^{-\lambda(x_1+x_2)},\]</span> teremos que</p>
+<p><span class="math display">\[f_{X^*, T}(x^*, t) =  \lambda^2 e^{-\lambda t} I_{(0, t)}(x^*),\]</span> com <span class="math inline">\(t&gt;0\)</span>.</p>
 </div>
 <div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.4</strong></span> Sejam <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> variáveis aleatórias independentes, ambas com distribuição Gama de parâmetros <span class="math inline">\(\a\)</span> e <span class="math inline">\(b\)</span>, especificamente <span class="math inline">\(X \sim \text{Gama}(a, 1)\)</span> e <span class="math inline">\(Y \sim \text{Gama}(b, 1)\)</span>. Considere as seguintes transformações:<span class="math display">\[U = X + Y \quad \text{e} \quad V = \frac{X}{X+Y}\]</span>Determine a densidade conjunta <span class="math inline">\(f_{U,V}(u, v)\)</span>.Verifique se <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span> são independentes.Identifique as distribuições marginais de <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span></p>
-<p><strong>Nota</strong> A função densidade da distribuição Gamma(<span class="math inline">\(a,b\)</span>) é <span class="math display">\[f(x)=\frac{b^a}{\Gamma(a)}x^{a-1}e^{-bx}I_{(0,\infty)}(x),\]</span> com <span class="math inline">\(a,b&gt;0\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 1.4</strong></span> Sejam <span class="math inline">\(X_1, \ldots, X_n\)</span> variáveis aleatórias independentes e identicamente distribuídas (i.i.d.) com distribuição <span class="math inline">\(\text{Uniforme}(0, \theta)\)</span>, onde <span class="math inline">\(\theta &gt; 0\)</span> é um parâmetro desconhecido. Considere a estatística <span class="math inline">\(T = \max(X_1, \ldots, X_n)\)</span>. Definindo <span class="math inline">\(X^* = (X_1, \ldots, X_{n-1})\)</span>, encontre a densidade conjunta <span class="math inline">\(f_{X^*, T}(x_1, \ldots, x_{n-1}, t)\)</span>.</p>
 </div>
-</section>
-<section id="caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm" class="level3" data-number="1.2.2">
-<h3 data-number="1.2.2" class="anchored" data-anchor-id="caso-vetorial-com-gmathbbrnrightarrowmathbbrn-com-nm"><span class="header-section-number">1.2.2</span> Caso vetorial com <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^n\)</span>, com <span class="math inline">\(n&gt;m\)</span></h3>
-<p>Considere o agora que <span class="math inline">\(g:\mathbb{R}^n\rightarrow\mathbb{R}^m\)</span>, onde <span class="math inline">\(n&gt;m\)</span>. Nesse caso, <span class="math inline">\(\textbf{Y}=g(\textbf{X})\)</span> ainda é um vetor aleatório, mas não podemos aplicar a integral por substitição <span class="math inline">\(g(.)\)</span> não tem inversa. Neste caso, adicionamos um vetor <span class="math inline">\(\textbf{W}=h(X)\)</span> de dimensão <span class="math inline">\(n−m\)</span> tal que a função <span class="math display">\[g_*(\textbf{X})=(g(\textbf{X}),h(\textbf{X}))=(\textbf{y},\textbf{w})\]</span> tenha inversa. Então, obtemos a densidade conjunta de <span class="math inline">\((\textbf{Y},\textbf{W})\)</span> através do método discutido anteriormente, ou seja</p>
-<p><span class="math display">\[f_{\textbf{Y},\textbf{W}}(\textbf{y},\textbf{w})=f_X(g_ *^{−1}(\textbf{y},\textbf{w}))|\det \mathcal{J}g_ *^{−1}|.\]</span> Em seguida, podemos encontrar a densidade marginal de <span class="math inline">\(\textbf{Y}\)</span> integrando a conjunta acima em <span class="math inline">\(\textbf{W}\)</span>:</p>
-<p><span class="math display">\[f_\textbf{Y}(\textbf{y})=\int f_\textbf{X}(g_*^{−1}(\textbf{y},\textbf{w}))|\det\mathcal{J}g_*^{-1}(\textbf{y},\textbf{w})|d\textbf{w}.\]</span> ::: {#exm-} <strong>Soma de duas variáveis aletórias contínuas independentes.</strong> Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes e considere o problema de encontrar a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
-<p>Como <span class="math inline">\(y=g(x_1,x_2)=x_1+x_2\)</span> não tem inversa, vamos utilizar a função <span class="math inline">\(g_*(x_1,x_2)=(x_1+x_2,x_2)=(y,w)\)</span> ( como a escolha de <span class="math inline">\(w=x_2\)</span> é arbitrária, aqui o fizemos de modo conveniente). Teremos que</p>
-<p><span class="math display">\[\begin{cases}
-y&amp;= x_1+x_2\\ w &amp;= x_1 \end{cases}\Rightarrow\begin{cases}x_1&amp;=y-w\\ x_2&amp;=w\end{cases}\]</span></p>
-<p>O determinante da matriz Jacobiana é</p>
-<p><span class="math display">\[\det\mathcal{J}g_*^{-1}=\left|\begin{array}{cc}\frac{\partial{x_1}}{\partial{y}} &amp; \frac{\partial{x_1}}{\partial{w}} \\ \frac{\partial{x_2}}{\partial{y}} &amp; \frac{\partial{x_2}}{\partial{w}} \end{array}\right|=\det\left|\begin{array}{cc}1 &amp; -1 \\ 0 &amp; 1\end{array}\right|=1\]</span></p>
-<p>(aqui, fica claro que <span class="math inline">\(w=x_2\)</span> foi escolhido de modo a simplificar o derteminante), logo</p>
-<p><span class="math display">\[f_{Y,W}(y,w)=f_{X_1}(y-w)f_{X_2}(w)\]</span> e a função densidade desejada é</p>
-<p><span class="math display">\[f_{Y}(y)=\int_{\mathbb{R}}f_{X_1}(y-w)f_{X_2}(w)dw.\]</span></p>
-<p>:::</p>
-<div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.5</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Exponencial(1), cuja função densidade é <span class="math display">\[f(x)=e^{-x}I_{(0,\infty)}(x).\]</span></p>
-<p>Encontre a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
-</div>
-<div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.6</strong></span> Sejam <span class="math inline">\(X_1\)</span> e <span class="math inline">\(X_2\)</span> variáveis aleatórias independentes com distribuição Uniforme(0,1), cuja função densidade é</p>
-<p><span class="math display">\[f(x)=I_{(0,1)}(x)\]</span> Encontre a função densidade de <span class="math inline">\(Y=X_1+X_2\)</span>.</p>
-</div>
-</section>
-<section id="casos-especiais" class="level3" data-number="1.2.3">
-<h3 data-number="1.2.3" class="anchored" data-anchor-id="casos-especiais"><span class="header-section-number">1.2.3</span> Casos especiais</h3>
-<div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.7</strong></span> <strong>Soma de normais independentes.</strong></p>
-<ol type="a">
-<li><p>Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)\)</span>. Mostre que <span class="math inline">\(Y=X_1+X_2\sim\hbox{Normal}(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\)</span>.</p></li>
-<li><p>Sejam <span class="math inline">\(X_1,\ldots,X_n\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\hbox{Normal}(\mu_i,\sigma^2_i)\)</span>. Mostre por indução que <span class="math inline">\(Y=X_1+\cdots+X_n\sim\hbox{Normal}(\sum_{i=1}^n \mu_i,\sum_{i=1}^n \sigma^2_i)\)</span></p></li>
-</ol>
-</div>
-<div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.8</strong></span> <strong>Distribuição Chi Quadrado.</strong> A função densidade da distribuição <span class="math inline">\(\chi^2_\nu\)</span> é</p>
-<p><span class="math display">\[f(x) = \frac{1}{2^{\nu/2} \Gamma(\nu/2)} x^{\nu/2 - 1} e^{-x/2}I_{(0,\infty)}(x),\]</span> onde <span class="math inline">\(\nu&gt;0\)</span>.</p>
-<ol type="a">
-<li><p>Sejam <span class="math inline">\(X_1,X_2\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\chi^2_{\nu_i}\)</span>. Mostre que <span class="math inline">\(Y=X_1+X_2\sim\chi^2_{\nu_1+\nu_2}\)</span>.</p></li>
-<li><p>Sejam <span class="math inline">\(X_1,\ldots,X_n\)</span> variáveis aleatórias independentes com <span class="math inline">\(X_i\sim\chi^2_{\nu_i}\)</span>. Mostre, por indução, que <span class="math inline">\(Y=\sum_{i=1}^{n}X_i\sim\chi^2_{\sum_{i=1}^n \nu_i}\)</span>.</p></li>
-<li><p>Sejam <span class="math inline">\(Z_i\sim\hbox{Normal}(0,1)\)</span> variáveis independentes. Sabendo que <span class="math inline">\(Z_i^2\sim\chi^2_1\)</span>, qual é a distribuição de <span class="math inline">\(Z_1^2+\cdots+Z_n^2?\)</span></p></li>
-</ol>
-</div>
-<div id="exr-" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.9</strong></span> <strong>Distribuição t-Student.</strong> Sejam <span class="math inline">\(X\sim\hbox{Normal}(0,1)\)</span> e <span class="math inline">\(Y\sim\chi^2_{\nu}\)</span> variáveis independentes. Mostre que a função densidade de</p>
-<p><span class="math display">\[T=\frac{X}{\sqrt{Y/\nu}}\]</span> é</p>
-<p><span class="math display">\[f(t)= \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi} \, \Gamma\left(\frac{\nu}{2}\right)} \left(1 + \frac{t^2}{\nu}\right)^{-\frac{\nu+1}{2}}I_\mathbb{R}(t).\]</span></p>
-<p><strong>Sugestão.</strong> Considere a função <span class="math inline">\(g_*(x,y)=(x/\sqrt{y/\nu}, y)=(t,w)\)</span>.</p>
-</div>
-<div id="exr-f-snedecor" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1.10</strong></span> <strong>Distribuição F de Snedecor.</strong> Sejam <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span> variáveis aleatórias independentes tais que <span class="math inline">\(U \sim \chi^2_{\nu_1}\)</span> e <span class="math inline">\(V \sim \chi^2_{\nu_2}\)</span>. A distribuição F de Snedecor com <span class="math inline">\(\nu_1\)</span> e <span class="math inline">\(\nu_2\)</span> graus de liberdade é definida pela transformação:<span class="math display">\[W = \frac{U/\nu_1}{V/\nu_2}\]</span></p>
-<ol type="a">
-<li><p>Para encontrar a densidade de <span class="math inline">\(W\)</span>, defina uma variável auxiliar <span class="math inline">\(Z = V\)</span>. Encontre a densidade conjunta <span class="math inline">\(f_{W,Z}(w, z)\)</span> utilizando o método do Jacobiano.</p></li>
-<li><p>Mostre que a densidade marginal de <span class="math inline">\(W\)</span> é dada por:<span class="math display">\[f_W(w) = \frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)} \left(\frac{\nu_1}{\nu_2}\right)^{\frac{\nu_1}{2}} \frac{w^{\frac{\nu_1}{2}-1}}{\left(1 + \frac{\nu_1}{\nu_2}w\right)^{\frac{\nu_1+\nu_2}{2}}} I_{(0, \infty)}(w)\]</span></p></li>
-<li><p>Como a distribuição <span class="math inline">\(F\)</span> se relaciona com a distribuição <span class="math inline">\(t\)</span> de Student? (Dica: Observe a definição de <span class="math inline">\(T\)</span> no exercício anterior e considere o que ocorre com <span class="math inline">\(T^2\)</span>).:::</p></li>
-</ol>
 
 
-</div>
-</section>
 </section>
 
 </main> <!-- /main -->
